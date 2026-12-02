@@ -1,21 +1,4 @@
 
-// import pkg from '@prisma/client';
-// const { PrismaClient } = pkg;
-
-// const prisma = new PrismaClient();
-
-// export { prisma };
-
-// export const testDb = async () => {
-//   try {
-//     await prisma.$connect();
-//     console.log("Database is Succesfully connected");
-//   } catch (error) {
-//     console.log("Database connection failed:", error);
-//   }
-// };
-
-
 import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";

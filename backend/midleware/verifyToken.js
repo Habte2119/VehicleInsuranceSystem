@@ -44,20 +44,6 @@ export const verifyToken = async (req, res, next) => {
       });
     }
 
-    // if (!user.isActive) {
-    //   return res.status(403).json({
-    //     success: false,
-    //     message: "Account deactivated",
-    //   });
-    // }
-
-    // if (user.lockedUntil && new Date(user.lockedUntil) > new Date()) {
-    //   return res.status(403).json({
-    //     success: false,
-    //     message: "Account temporarily locked",
-    //   });
-    // }
-
     // Attach user to request
     req.userId = user.id;
     req.user = {
