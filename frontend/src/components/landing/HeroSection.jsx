@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Shield, ArrowRight } from "lucide-react";
+import { Shield, ArrowRight, Crown } from "lucide-react";
 
 const HeroSection = () => {
   return (
@@ -38,12 +38,12 @@ const HeroSection = () => {
 
             <div className="flex items-center gap-4 pt-3">
               <div className="flex -space-x-2">
-                {[1, 2, 3, 4].map((i) => (
+                {[1, 2, 3, 4, 5].map((i) => (
                   <div
                     key={i}
-                    className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-white dark:border-slate-900 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-slate-200 shadow-xs"
+                    className="w-13 h-8 rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-white dark:border-slate-900 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-slate-200 shadow-xs"
                   >
-                    {["JD", "SM", "RK", "AL"][i - 1]}
+                    {["Habte", "Bini", "Hana", "Yene", "Abebe"][i - 1]}
                   </div>
                 ))}
               </div>
@@ -62,10 +62,10 @@ const HeroSection = () => {
                 className="w-full h-auto object-cover aspect-video"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-slate-200/80 dark:border-slate-700/60">
-                <div className="flex items-start gap-4">
+              <div className="absolute bottom-1 left-4 right-4 bg-white/95 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-slate-200/80 dark:border-slate-700/60">
+                <div className="flex items-start gap-3">
                   <div className="flex-shrink-0 h-10 w-10 bg-cyan-600 dark:bg-cyan-500 rounded-xl flex items-center justify-center text-white shadow-sm">
-                    <Shield className="w-5 h-5" />
+                    <Crown className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">

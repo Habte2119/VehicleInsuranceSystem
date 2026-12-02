@@ -54,14 +54,14 @@ const Header = () => {
           {/* Light / Dark Mode Toggle */}
           <ThemeToggle size="md" />
 
-          <Link to="/login" className="hidden sm:inline-block">
-            <button className="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold px-4 py-2 rounded-xl border border-transparent dark:border-slate-700 transition cursor-pointer">
+          <Link to="/login" className="inline-block">
+            <button className="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold px-3 sm:px-4 py-2 rounded-xl border border-transparent dark:border-slate-700 transition cursor-pointer">
               Sign In
             </button>
           </Link>
 
-          <Link to="/register" className="hidden sm:inline-block">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-md shadow-blue-600/20 transition cursor-pointer">
+          <Link to="/register" className="inline-block">
+            <button className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 sm:px-4 py-2 rounded-xl shadow-md shadow-blue-600/20 transition cursor-pointer">
               Get Started
             </button>
           </Link>
@@ -99,19 +99,6 @@ const Header = () => {
               </Link>
             );
           })}
-
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2">
-            <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-              <button className="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold py-2.5 rounded-xl transition">
-                Sign In
-              </button>
-            </Link>
-            <Link to="/register" onClick={() => setMobileMenuOpen(false)}>
-              <button className="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition">
-                Get Started
-              </button>
-            </Link>
-          </div>
         </div>
       )}
     </header>

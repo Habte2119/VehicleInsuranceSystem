@@ -532,28 +532,28 @@ export default function GetQuote() {
         {step === 1 && (
           <form
             onSubmit={handleProceedToCoverage}
-            className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm"
           >
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <Car className="w-6 h-6 text-blue-600" />
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Car className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                 Tell us about your vehicle & driver
               </h2>
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                 Enter your details to calculate your personalized insurance quote and qualifying discounts.
               </p>
             </div>
 
             {/* Select Existing Vehicle if logged in */}
             {userVehicles.length > 0 && (
-              <div className="bg-blue-50/60 border border-blue-200 p-4 rounded-xl space-y-2">
-                <label className="text-xs font-semibold text-blue-700 block uppercase tracking-wider">
+              <div className="bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 p-4 rounded-xl space-y-2">
+                <label className="text-xs font-semibold text-blue-700 dark:text-blue-300 block uppercase tracking-wider">
                   Quick Select: Use one of your registered vehicles
                 </label>
                 <select
                   value={formData.selectedExistingVehicleId}
                   onChange={(e) => handleSelectExistingVehicle(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                 >
                   <option value="">-- Or enter a new vehicle below --</option>
                   {userVehicles.map((v) => (
@@ -591,7 +591,7 @@ export default function GetQuote() {
                   <input
                     type="email"
                     required
-                    placeholder="you@example.com"
+                    placeholder="habtemariam@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
@@ -606,7 +606,7 @@ export default function GetQuote() {
                     type="number"
                     required
                     min="18"
-                    max="99"
+                    max="70"
                     placeholder="e.g. 30"
                     value={formData.age}
                     onChange={(e) => setFormData({ ...formData, age: e.target.value })}
@@ -618,8 +618,9 @@ export default function GetQuote() {
                     Phone Number <span className="text-slate-400 font-normal">(Optional - can skip)</span>
                   </label>
                   <input
+                    required
                     type="tel"
-                    placeholder="+215 9XX XXX XXX"
+                    placeholder="+251 900000000"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
@@ -901,14 +902,14 @@ export default function GetQuote() {
         {step === 2 && (
           <form
             onSubmit={handleCalculateQuote}
-            className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-8 shadow-sm"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-8 shadow-sm"
           >
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <Shield className="w-6 h-6 text-blue-600" />
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Shield className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                 Select Your Coverage Level & Deductible
               </h2>
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                 Notice how the price tier dynamically adjusts based on the protection level you choose.
               </p>
             </div>
@@ -947,8 +948,8 @@ export default function GetQuote() {
                   onClick={() => handleSelectPlanTier(tier.id)}
                   className={`p-5 rounded-2xl cursor-pointer border transition relative flex flex-col justify-between ${
                     formData.coverageLevel === tier.id
-                      ? "bg-blue-50/70 border-blue-600 shadow-md shadow-blue-500/10 ring-2 ring-blue-500/30"
-                      : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/50"
+                      ? "bg-blue-50/70 dark:bg-blue-950/40 border-blue-600 dark:border-blue-500 shadow-md shadow-blue-500/10 ring-2 ring-blue-500/30"
+                      : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/50 dark:hover:bg-slate-800/50"
                   }`}
                 >
                   {tier.popular && (
@@ -958,53 +959,53 @@ export default function GetQuote() {
                   )}
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] uppercase font-bold text-blue-600 tracking-wider">
+                      <span className="text-[11px] uppercase font-bold text-blue-600 dark:text-blue-400 tracking-wider">
                         {tier.tag}
                       </span>
                       {formData.coverageLevel === tier.id && (
-                        <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                        <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                       )}
                     </div>
-                    <h3 className="font-bold text-slate-900 text-lg mt-1">{tier.name}</h3>
-                    <div className="text-xl font-extrabold text-slate-900 mt-2">
+                    <h3 className="font-bold text-slate-900 dark:text-white text-lg mt-1">{tier.name}</h3>
+                    <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-2">
                       {tier.priceRange}
                     </div>
-                    <p className="text-xs text-slate-600 mt-2 leading-relaxed">{tier.desc}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{tier.desc}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
-                    Pricing factor: <strong className="text-slate-800">{tier.multiplierText}</strong>
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                    Pricing factor: <strong className="text-slate-800 dark:text-slate-200">{tier.multiplierText}</strong>
                   </div>
                 </div>
               ))}
             </div>
 
             {/* Live Estimate Feedback Box */}
-            <div className="bg-blue-50/80 border border-blue-200 p-4 rounded-xl flex items-center justify-between gap-4">
+            <div className="bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 p-4 rounded-xl flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
-                <Info className="w-5 h-5 text-blue-600 shrink-0" />
-                <div className="text-xs text-slate-700">
-                  Selected: <strong className="text-slate-900">{formData.coverageLevel} Plan</strong> with{" "}
-                  <strong className="text-slate-900">${formData.deductibleAmount} Deductible</strong>
+                <Info className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+                <div className="text-xs text-slate-700 dark:text-slate-300">
+                  Selected: <strong className="text-slate-900 dark:text-white">{formData.coverageLevel} Plan</strong> with{" "}
+                  <strong className="text-slate-900 dark:text-white">${formData.deductibleAmount} Deductible</strong>
                 </div>
               </div>
               <div className="text-right shrink-0">
-                <span className="text-xs text-slate-500 block">Estimated Monthly:</span>
-                <span className="text-lg font-bold text-emerald-600">
+                <span className="text-xs text-slate-500 dark:text-slate-400 block">Estimated Monthly:</span>
+                <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
                   ${liveEstimate.min} – ${liveEstimate.max} / mo
                 </span>
               </div>
             </div>
 
             {/* Deductible Choice */}
-            <div className="border-t border-slate-100 pt-6 space-y-4">
-              <label className="text-sm font-semibold text-slate-900 block">
+            <div className="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-4">
+              <label className="text-sm font-semibold text-slate-900 dark:text-white block">
                 Choose Your Deductible Amount (Out-of-Pocket on Claim)
               </label>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { amount: 1000, label: "$1,000", sub: "Lowest premium (-15%)" },
-                  { amount: 500, label: "$500", sub: "Standard balanced choice" },
-                  { amount: 250, label: "$250", sub: "Low deductible (+35%)" },
+                  { amount: 1000, label: "1,000", sub: "Lowest premium (-15%)" },
+                  { amount: 500, label: "500", sub: "Standard balanced choice" },
+                  { amount: 250, label: "250", sub: "Low deductible (+35%)" },
                 ].map((d) => (
                   <button
                     type="button"
@@ -1013,7 +1014,7 @@ export default function GetQuote() {
                     className={`p-4 rounded-xl border text-center transition ${
                       formData.deductibleAmount === d.amount
                         ? "bg-blue-600 text-white border-blue-600 font-bold shadow-md shadow-blue-600/20"
-                        : "bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                   >
                     <div className="text-lg font-bold">{d.label}</div>
@@ -1024,8 +1025,8 @@ export default function GetQuote() {
             </div>
 
             {/* Coverage Features Switches */}
-            <div className="border-t border-slate-100 pt-6 space-y-3">
-              <label className="text-sm font-semibold text-slate-900 block">
+            <div className="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-3">
+              <label className="text-sm font-semibold text-slate-900 dark:text-white block">
                 Coverage Inclusions & Add-Ons
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -1038,28 +1039,28 @@ export default function GetQuote() {
                 ].map((feat) => (
                   <label
                     key={feat.key}
-                    className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-slate-300 transition"
+                    className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-slate-300 dark:hover:border-slate-600 transition"
                   >
                     <div className="flex items-center gap-2.5">
                       <input
                         type="checkbox"
                         checked={Boolean(formData[feat.key])}
                         onChange={(e) => setFormData({ ...formData, [feat.key]: e.target.checked })}
-                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                        className="rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500"
                       />
-                      <span className="text-slate-800 font-medium">{feat.label}</span>
+                      <span className="text-slate-800 dark:text-slate-200 font-medium">{feat.label}</span>
                     </div>
-                    <span className="text-[11px] text-slate-500 font-semibold">{feat.fee}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">{feat.fee}</span>
                   </label>
                 ))}
               </div>
             </div>
 
-            <div className="flex justify-between items-center pt-4 border-t border-slate-100">
+            <div className="flex justify-between items-center pt-4 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition font-medium"
+                className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition font-medium"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -1089,23 +1090,23 @@ export default function GetQuote() {
         {/* STEP 3: QUOTE BREAKDOWN */}
         {/* ========================================================= */}
         {step === 3 && calculatedQuote && (
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-8 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-8 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-6">
               <div>
-                <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
                   Quote ID: {calculatedQuote.id}
                 </span>
-                <h2 className="text-2xl font-bold text-slate-900 mt-1">Your Personalized Insurance Quote</h2>
-                <p className="text-sm text-slate-500">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-1">Your Personalized Insurance Quote</h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Covering: {formData.vehicleYear} {formData.vehicleMake} {formData.vehicleModel} ({formData.coverageLevel})
                 </p>
               </div>
               <div className="text-right">
-                <div className="text-4xl font-extrabold text-slate-900">
+                <div className="text-4xl font-extrabold text-slate-900 dark:text-white">
                   ${calculatedQuote.monthlyPremium}
-                  <span className="text-sm font-normal text-slate-500"> / month</span>
+                  <span className="text-sm font-normal text-slate-500 dark:text-slate-400"> / month</span>
                 </div>
-                <div className="text-xs text-emerald-600 font-semibold mt-1">
+                <div className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
                   {calculatedQuote.estimatedSavings > 0
                     ? `Estimated $${calculatedQuote.estimatedSavings} annual savings applied`
                     : "Standard transparent annual rate"}
@@ -1115,35 +1116,35 @@ export default function GetQuote() {
 
             {/* Highlights Breakdown */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <span className="text-xs text-slate-500 block">Deductible</span>
-                <span className="text-lg font-bold text-slate-900 mt-1 block">
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span className="text-xs text-slate-500 dark:text-slate-400 block">Deductible</span>
+                <span className="text-lg font-bold text-slate-900 dark:text-white mt-1 block">
                   ${formData.deductibleAmount}
                 </span>
-                <span className="text-[11px] text-slate-500">Per approved incident claim</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">Per approved incident claim</span>
               </div>
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <span className="text-xs text-slate-500 block">Coverage Tier</span>
-                <span className="text-lg font-bold text-blue-600 mt-1 block capitalize">
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span className="text-xs text-slate-500 dark:text-slate-400 block">Coverage Tier</span>
+                <span className="text-lg font-bold text-blue-600 dark:text-blue-400 mt-1 block capitalize">
                   {formData.coverageLevel}
                 </span>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   {formData.coverageLevel === "Basic" ? "Liability protection" : "Includes collision & aid"}
                 </span>
               </div>
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <span className="text-xs text-slate-500 block">Annual Commitment</span>
-                <span className="text-lg font-bold text-emerald-600 mt-1 block">
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span className="text-xs text-slate-500 dark:text-slate-400 block">Annual Commitment</span>
+                <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1 block">
                   ${(calculatedQuote.monthlyPremium * 12).toFixed(2)} / yr
                 </span>
-                <span className="text-[11px] text-slate-500">Lock in your rate for 12 months</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">Lock in your rate for 12 months</span>
               </div>
             </div>
 
             {/* Applied Discounts */}
-            <div className="bg-emerald-50 border border-emerald-200 p-4 rounded-xl space-y-2">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
-                <Sparkles className="w-4 h-4 text-emerald-600" />
+            <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 p-4 rounded-xl space-y-2">
+              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-sm">
+                <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>Discounts Applied to This Policy</span>
               </div>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -1154,24 +1155,24 @@ export default function GetQuote() {
                   ).map((d, i) => (
                     <span
                       key={i}
-                      className="text-xs bg-emerald-100 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full font-semibold"
+                      className="text-xs bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700/60 px-3 py-1 rounded-full font-semibold"
                     >
                       ✓ {d}
                     </span>
                   ))
                 ) : (
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
                     Standard rate (no qualifying discounts)
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="flex justify-between items-center pt-4 border-t border-slate-100">
+            <div className="flex justify-between items-center pt-4 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition font-medium"
+                className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition font-medium"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Adjust Coverage</span>
@@ -1193,27 +1194,27 @@ export default function GetQuote() {
         {step === 4 && calculatedQuote && (
           <form
             onSubmit={handleConfirmPurchase}
-            className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-8 shadow-sm"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-8 shadow-sm"
           >
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <CreditCard className="w-6 h-6 text-blue-600" />
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <CreditCard className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                 Payment & Policy Activation
               </h2>
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                 Complete checkout to bind your insurance coverage immediately and generate your official policy PDF.
               </p>
             </div>
 
             {/* Payment Summary Box */}
-            <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 flex justify-between items-center">
+            <div className="bg-slate-50 dark:bg-slate-800/60 p-5 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center">
               <div>
-                <div className="font-semibold text-slate-900 text-base">Initial Premium Due Today</div>
-                <div className="text-xs text-slate-500 mt-0.5">
+                <div className="font-semibold text-slate-900 dark:text-white text-base">Initial Premium Due Today</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Policy: {formData.vehicleMake} {formData.vehicleModel} ({formData.coverageLevel})
                 </div>
               </div>
-              <div className="text-2xl font-bold text-emerald-600">
+              <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
                 ${calculatedQuote.monthlyPremium}
               </div>
             </div>
@@ -1401,44 +1402,44 @@ export default function GetQuote() {
         {/* STEP 5: SUCCESS STATE */}
         {/* ========================================================= */}
         {step === 5 && purchaseResult && (
-          <div className="bg-white border border-emerald-200 rounded-2xl p-8 sm:p-12 text-center space-y-6 shadow-sm relative overflow-hidden">
-            <div className="w-20 h-20 rounded-full bg-emerald-50 border-2 border-emerald-500 flex items-center justify-center mx-auto text-emerald-600 shadow-md shadow-emerald-500/10">
+          <div className="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/50 rounded-2xl p-8 sm:p-12 text-center space-y-6 shadow-sm relative overflow-hidden">
+            <div className="w-20 h-20 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400 shadow-md shadow-emerald-500/10">
               <CheckCircle2 className="w-10 h-10" />
             </div>
 
             <div className="max-w-lg mx-auto">
-              <h2 className="text-3xl font-extrabold text-slate-900">Your Policy is Active!</h2>
-              <p className="text-sm text-slate-600 mt-2">
+              <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Your Policy is Active!</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
                 Payment has been processed, your vehicle is officially covered, and your policy
                 contract has been generated.
               </p>
             </div>
 
             {/* Receipt Summary Card */}
-            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 max-w-md mx-auto text-left text-xs space-y-2.5">
-              <div className="flex justify-between text-slate-500">
+            <div className="bg-slate-50 dark:bg-slate-800/60 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 max-w-md mx-auto text-left text-xs space-y-2.5">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Policy Number:</span>
-                <span className="font-mono text-slate-900 font-semibold">
+                <span className="font-mono text-slate-900 dark:text-white font-semibold">
                   {purchaseResult.newPolicyId}
                 </span>
               </div>
-              <div className="flex justify-between text-slate-500">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Payment Reference:</span>
-                <span className="font-mono text-slate-900">{purchaseResult.paymentId}</span>
+                <span className="font-mono text-slate-900 dark:text-slate-200">{purchaseResult.paymentId}</span>
               </div>
-              <div className="flex justify-between text-slate-500">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Insured Vehicle:</span>
-                <span className="text-slate-900 font-medium">
+                <span className="text-slate-900 dark:text-slate-200 font-medium">
                   {formData.vehicleYear} {formData.vehicleMake} {formData.vehicleModel}
                 </span>
               </div>
-              <div className="flex justify-between text-slate-500">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Amount Paid:</span>
-                <span className="text-emerald-600 font-bold">${calculatedQuote?.monthlyPremium}</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold">${calculatedQuote?.monthlyPremium}</span>
               </div>
-              <div className="flex justify-between text-slate-500">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Status:</span>
-                <span className="text-emerald-700 font-semibold uppercase">Active & Protected</span>
+                <span className="text-emerald-700 dark:text-emerald-400 font-semibold uppercase">Active & Protected</span>
               </div>
             </div>
 
@@ -1447,9 +1448,9 @@ export default function GetQuote() {
               <button
                 onClick={handleDownloadPdf}
                 disabled={downloadingPdf}
-                className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-6 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition"
+                className="bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 px-6 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition"
               >
-                <Download className="w-4 h-4 text-blue-600" />
+                <Download className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>{downloadingPdf ? "Downloading..." : "Download Official PDF Policy"}</span>
               </button>
 
@@ -1466,7 +1467,7 @@ export default function GetQuote() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 py-6 text-center text-xs text-slate-500 bg-white">
+      <footer className="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900">
         © {new Date().getFullYear()} VIMS Insurance System. All rights reserved.
       </footer>
     </div>

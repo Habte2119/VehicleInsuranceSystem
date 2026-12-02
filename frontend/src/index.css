@@ -163,28 +163,27 @@ html.dark .bg-\[\#1A365D\] {
 
 /* Dashboard Banner bulletproof dark mode styles */
 html.dark .welcome-banner {
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0f172a 100%) !important;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 27, 75, 0.7) 60%, rgba(15, 23, 42, 0.95) 100%) !important;
   border-color: rgba(99, 102, 241, 0.35) !important;
 }
 
-html.dark .admin-mode-banner {
-  background: linear-gradient(135deg, #1c1917 0%, #451a03 60%, #1c1917 100%) !important;
-  border-color: rgba(245, 158, 11, 0.45) !important;
-}
-
-html.dark .bg-slate-100 {
+html.dark .bg-slate-100,
+html.dark [class*="bg-slate-100"] {
   background-color: #1e293b !important;
 }
 
-html.dark .hover\:bg-slate-50:hover {
+html.dark .hover\:bg-slate-50:hover,
+html.dark [class*="hover:bg-slate-50"]:hover {
   background-color: #1e293b !important;
 }
 
-html.dark .hover\:bg-slate-100:hover {
+html.dark .hover\:bg-slate-100:hover,
+html.dark [class*="hover:bg-slate-100"]:hover {
   background-color: #1e293b !important;
 }
 
-html.dark .hover\:bg-slate-200:hover {
+html.dark .hover\:bg-slate-200:hover,
+html.dark [class*="hover:bg-slate-200"]:hover {
   background-color: #334155 !important;
 }
 
@@ -200,84 +199,114 @@ html.dark textarea {
   color: #f8fafc !important;
 }
 
+html.dark select option {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
 html.dark input::placeholder,
 html.dark textarea::placeholder {
   color: #64748b !important;
 }
 
-/* Status banners in Dark mode */
-html.dark .bg-emerald-50 {
+/* Status banners & accent blocks in Dark mode */
+html.dark .bg-emerald-50,
+html.dark [class*="bg-emerald-50"] {
   background-color: rgba(6, 78, 59, 0.25) !important;
 }
-html.dark .text-emerald-800 {
+html.dark .text-emerald-800,
+html.dark [class*="text-emerald-800"] {
   color: #6ee7b7 !important;
 }
-html.dark .text-emerald-700 {
+html.dark .text-emerald-700,
+html.dark [class*="text-emerald-700"] {
   color: #34d399 !important;
 }
 html.dark .border-emerald-200,
-html.dark .border-emerald-300 {
+html.dark .border-emerald-300,
+html.dark [class*="border-emerald-200"],
+html.dark [class*="border-emerald-300"] {
   border-color: rgba(16, 185, 129, 0.35) !important;
 }
-html.dark .bg-emerald-100 {
+html.dark .bg-emerald-100,
+html.dark [class*="bg-emerald-100"] {
   background-color: rgba(6, 78, 59, 0.45) !important;
 }
 
-html.dark .bg-amber-50 {
+html.dark .bg-amber-50,
+html.dark [class*="bg-amber-50/"] {
   background-color: rgba(120, 53, 15, 0.25) !important;
 }
-html.dark .text-amber-800 {
+html.dark .text-amber-800,
+html.dark [class*="text-amber-800"] {
   color: #fcd34d !important;
 }
-html.dark .text-amber-700 {
+html.dark .text-amber-700,
+html.dark [class*="text-amber-700"] {
   color: #fbbf24 !important;
 }
 html.dark .border-amber-200,
-html.dark .border-amber-300 {
+html.dark .border-amber-300,
+html.dark [class*="border-amber-200"],
+html.dark [class*="border-amber-300"] {
   border-color: rgba(245, 158, 11, 0.35) !important;
 }
-html.dark .bg-amber-100 {
+html.dark .bg-amber-100,
+html.dark [class*="bg-amber-100/"] {
   background-color: rgba(120, 53, 15, 0.45) !important;
 }
 
-html.dark .bg-blue-50 {
+html.dark .bg-blue-50,
+html.dark [class*="bg-blue-50/"] {
   background-color: rgba(30, 58, 138, 0.25) !important;
 }
-html.dark .text-blue-700 {
+html.dark .text-blue-700,
+html.dark [class*="text-blue-700"],
+html.dark .text-blue-800,
+html.dark [class*="text-blue-800"] {
   color: #93c5fd !important;
 }
 html.dark .border-blue-100,
-html.dark .border-blue-200 {
+html.dark .border-blue-200,
+html.dark [class*="border-blue-100"],
+html.dark [class*="border-blue-200"] {
   border-color: rgba(59, 130, 246, 0.35) !important;
 }
-html.dark .bg-blue-100 {
+html.dark .bg-blue-100,
+html.dark [class*="bg-blue-100/"] {
   background-color: rgba(30, 58, 138, 0.45) !important;
 }
 
 html.dark .bg-red-50,
-html.dark .bg-rose-50 {
+html.dark .bg-rose-50,
+html.dark [class*="bg-red-50/"],
+html.dark [class*="bg-rose-50/"] {
   background-color: rgba(136, 19, 55, 0.25) !important;
 }
+html.dark .bg-red-100,
+html.dark .bg-rose-100,
+html.dark [class*="bg-red-100/"],
+html.dark [class*="bg-rose-100/"] {
+  background-color: rgba(136, 19, 55, 0.4) !important;
+}
 html.dark .text-red-800,
-html.dark .text-rose-700 {
+html.dark .text-rose-700,
+html.dark [class*="text-red-800"],
+html.dark [class*="text-rose-700"] {
   color: #fda4af !important;
 }
 html.dark .border-red-200,
-html.dark .border-rose-200 {
+html.dark .border-rose-200,
+html.dark [class*="border-red-200"],
+html.dark [class*="border-rose-200"] {
   border-color: rgba(244, 63, 94, 0.35) !important;
 }
 
-/* Dashboard welcome & admin notification gradient banners in Dark mode */
+/* Dashboard welcome gradient banner in Dark mode */
 html.dark .bg-gradient-to-r.from-blue-50,
 html.dark [class*="from-blue-50"] {
   background-image: linear-gradient(to right, #0f172a, #172554, #0b1120) !important;
   border-color: rgba(59, 130, 246, 0.25) !important;
-}
-
-html.dark .bg-gradient-to-r.from-amber-50,
-html.dark [class*="from-amber-50"] {
-  background-image: linear-gradient(to right, #181108, #261706, #0b1120) !important;
-  border-color: rgba(245, 158, 11, 0.3) !important;
 }
 
 button,
@@ -436,12 +465,30 @@ textarea:focus-visible {
 .auth-form-panel {
   display: grid;
   place-items: center;
-  padding: 48px 28px;
+  padding: 40px 24px;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #f8fafc 0%, #edf2f7 100%);
 }
 
 .auth-form-wrap {
   width: 100%;
-  max-width: 430px;
+  max-width: 470px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 38px 34px;
+  box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.03);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 520px) {
+  .auth-form-panel {
+    padding: 24px 14px;
+  }
+  .auth-form-wrap {
+    padding: 26px 18px;
+    border-radius: 20px;
+  }
 }
 
 .auth-mobile-logo {
@@ -482,7 +529,7 @@ textarea:focus-visible {
   min-width: 0;
   padding: 14px 15px;
   border: 1px solid #dbe2ec;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
   color: #172033;
   font-size: 14px;
@@ -543,7 +590,7 @@ textarea:focus-visible {
   margin-top: 14px;
   padding: 15px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #2563eb;
   color: white;
   font-weight: 700;
@@ -990,5 +1037,189 @@ textarea:focus-visible {
 
 .auth-new-account-btn:hover {
   text-decoration: underline;
+}
+
+/* ==========================================================================
+   Dark Mode Styles for Authentication Pages (Login, Register, Verify Email)
+   ========================================================================== */
+
+.dark .auth-page {
+  background: #090e1a;
+  color: #f1f5f9;
+}
+
+.dark .auth-form-panel {
+  background: radial-gradient(ellipse at 50% 15%, #131f38 0%, #060a13 80%);
+}
+
+.dark .auth-form-wrap {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.dark .auth-brand-panel {
+  background:
+    radial-gradient(ellipse at 10% 90%, #1e40af33, transparent 45%),
+    linear-gradient(145deg, #050a14, #0b1526 65%, #0f2038);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark .auth-mobile-logo {
+  color: #f8fafc;
+}
+
+.dark .auth-heading h2 {
+  color: #f8fafc;
+}
+
+.dark .auth-heading > p {
+  color: #94a3b8;
+}
+
+.dark .auth-form label,
+.dark .auth-password-heading label,
+.dark .auth-field label {
+  color: #cbd5e1;
+}
+
+.dark .auth-form input,
+.dark .auth-field input,
+.dark .verify-code-inputs input {
+  background: #131d31;
+  border-color: #243552;
+  color: #f8fafc;
+}
+
+.dark .auth-form input::placeholder,
+.dark .auth-field input::placeholder {
+  color: #64748b;
+}
+
+.dark .auth-form input:focus,
+.dark .auth-field input:focus,
+.dark .verify-code-inputs input:focus {
+  border-color: #3b82f6;
+  background: #17243d;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.dark .auth-show-password {
+  color: #94a3b8;
+}
+
+.dark .auth-show-password:hover {
+  color: #e2e8f0;
+}
+
+.dark .auth-password-heading a,
+.dark .auth-switch a,
+.dark .verify-resend-button,
+.dark .auth-new-account-btn {
+  color: #60a5fa;
+}
+
+.dark .auth-password-heading a:hover,
+.dark .auth-switch a:hover,
+.dark .verify-resend-button:hover,
+.dark .auth-new-account-btn:hover {
+  color: #93c5fd;
+}
+
+.dark .auth-switch,
+.dark .auth-back-link {
+  color: #94a3b8;
+}
+
+.dark .auth-back-link:hover {
+  color: #f1f5f9;
+}
+
+.dark .auth-remember-title {
+  color: #cbd5e1;
+}
+
+.dark .auth-remember-desc {
+  color: #64748b;
+}
+
+/* Saved Accounts & Account Cards in Dark Mode */
+.dark .auth-accounts-panel {
+  background: #10192b;
+  border-color: #1e293b;
+}
+
+.dark .auth-accounts-title {
+  color: #f1f5f9;
+}
+
+.dark .auth-accounts-hint {
+  color: #94a3b8;
+}
+
+.dark .auth-account-card {
+  background: #141f33;
+  border-color: #24344d;
+}
+
+.dark .auth-account-card:hover {
+  background: #1b2942;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.dark .auth-account-card.is-active {
+  background: #162c4c;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+.dark .auth-account-name {
+  color: #f8fafc;
+}
+
+.dark .auth-account-email {
+  color: #94a3b8;
+}
+
+.dark .auth-account-role-tag {
+  background: #24344d;
+  color: #cbd5e1;
+}
+
+.dark .auth-account-role-tag.admin {
+  background: #3b1d6e;
+  color: #c4b5fd;
+}
+
+.dark .auth-account-selected-pill {
+  background: #064e3b;
+  color: #6ee7b7;
+}
+
+.dark .auth-account-remove-btn {
+  color: #64748b;
+}
+
+.dark .auth-account-remove-btn:hover {
+  background: #450a0a;
+  color: #f87171;
+}
+
+.dark .auth-saved-account-card {
+  background: #10192b;
+  border-color: #1e293b;
+}
+
+.dark .auth-saved-account-email {
+  color: #f1f5f9;
+}
+
+.dark .auth-saved-account-switch {
+  color: #60a5fa;
+}
+
+.dark .auth-saved-account-switch:hover {
+  background: #17243d;
 }
 
