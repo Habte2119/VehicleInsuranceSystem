@@ -191,7 +191,7 @@ export default function Login() {
           </p>
 
           {/* Vehicle Showcase Image Card */}
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 my-6 group">
+          <div className="relative rounded-2xl overflow-hidden shadow-xl dark:shadow-2xl border border-slate-200/80 dark:border-white/10 my-6 group">
             <img
               src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=900"
               alt="Protected Vehicle"

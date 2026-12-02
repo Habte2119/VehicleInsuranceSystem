@@ -76,7 +76,7 @@ export default function Register() {
           </p>
 
           {/* Vehicle Showcase Image Card */}
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 my-6 group">
+          <div className="relative rounded-2xl overflow-hidden shadow-xl dark:shadow-2xl border border-slate-200/80 dark:border-white/10 my-6 group">
             <img
               src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=900"
               alt="Protected Vehicle"
