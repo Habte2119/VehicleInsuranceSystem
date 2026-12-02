@@ -7,6 +7,7 @@ import {
   Headset,
   ChevronRight,
   CheckCircle,
+  Pencil
 } from "lucide-react";
 import FeatureCard from "./FeatureCard";
 import HeroSection from "./HeroSection";
@@ -23,8 +24,11 @@ const Main = () => {
         {/* Features Section */}
         <section className="py-20 bg-slate-50 dark:bg-slate-950/70 border-y border-slate-200/60 dark:border-slate-800/80 transition-colors" id="features">
           <div className="container px-4 mx-auto md:px-6">
+
             <div className="text-center mb-14 max-w-2xl mx-auto">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-800/50">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-3 py-1.5 rounded-full border border-blue-200 dark:border-blue-800/50">
+               <Pencil className="w-4 h-4" />
+
                 Core Advantages
               </span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-3">
@@ -131,8 +135,7 @@ const Main = () => {
             </div>
 
             <div className="mt-12 text-center">
-              <Link
-                to="/plans"
+              <Link to="/plans"
                 className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 border border-blue-200 dark:border-blue-800/60 px-6 py-3 rounded-xl transition shadow-sm"
               >
                 <span>View Full Plan Comparison, Deductibles & FAQs</span>
