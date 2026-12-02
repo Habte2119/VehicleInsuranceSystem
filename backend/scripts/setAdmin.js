@@ -3,14 +3,6 @@ import { prisma } from "../config/db.js";
 import { generateUserId } from "../utils/idGenerator.js";
 import "dotenv/config";
 
-/**
- * Script to create or update an Admin account in the PostgreSQL database.
- * Usage:
- *   node backend/scripts/setAdmin.js <email> <password> [firstName] [lastName]
- *
- * Example:
- *   node backend/scripts/setAdmin.js admin@vims.com Admin@123 VIMS Administrator
- */
 async function setAdmin() {
   const args = process.argv.slice(2);
   const email = (args[0] || process.env.ADMIN_EMAIL || "admin@vims.com").trim().toLowerCase();
