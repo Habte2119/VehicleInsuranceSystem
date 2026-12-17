@@ -1,5 +1,5 @@
 //import { PrismaClient } from "@prisma/client";
-import { generateTokenAndSetCookie } from "../utils/generateTokenAndSetCookie.js";
+import { generateTokenAndSetCookie, getCookieOptions } from "../utils/generateTokenAndSetCookie.js";
 import { sendVerificationEmail } from "../utils/emailService.js";
 import { sendPassResetEmail } from "../utils/sendPasswordResetEmail.js";
 import dotenv from "dotenv";
@@ -248,13 +248,7 @@ export const Login = async (req, res) => {
 
 export const Logout = async (req, res) => {
   try {
-    res.clearCookie("token", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "Lax",
-      path: "/",
-      domain: process.env.COOKIE_DOMAIN || undefined,
-    });
+    res.clearCookie("token", getCookieOptions());
 
     return res
       .status(200)

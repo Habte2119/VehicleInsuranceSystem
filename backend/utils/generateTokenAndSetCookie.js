@@ -26,6 +26,21 @@
 // };
 import jwt from "jsonwebtoken";
 
+export const getCookieOptions = (maxAge) => {
+  const isCrossSite = process.env.CROSS_SITE_COOKIES === "true";
+  const options = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production" || isCrossSite,
+    sameSite: isCrossSite ? "none" : "lax",
+    path: "/",
+    domain: process.env.COOKIE_DOMAIN || undefined,
+  };
+  if (maxAge !== undefined) {
+    options.maxAge = maxAge;
+  }
+  return options;
+};
+
 export const generateTokenAndSetCookie = (res, user, rememberMe = false) => {
   if (!user?.id) {
     throw new Error("User ID is required for token generation");
@@ -51,14 +66,7 @@ export const generateTokenAndSetCookie = (res, user, rememberMe = false) => {
   });
 
   // Set cookie with secure options
-  res.cookie("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "Lax",
-    path: "/",
-    maxAge,
-    domain: process.env.COOKIE_DOMAIN || undefined,
-  });
+  res.cookie("token", token, getCookieOptions(maxAge));
 
   return token;
 };
