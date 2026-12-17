@@ -31,13 +31,24 @@ app.use(express.json());
 
 app.use(cookieParser());
 
+const allowedOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((url) => url.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+if (process.env.RENDER_EXTERNAL_URL) {
+  allowedOrigins.push(process.env.RENDER_EXTERNAL_URL.trim().replace(/\/+$/, ""));
+}
+
 app.use(
   cors({
     origin: function (origin, callback) {
+      const normalizedOrigin = origin ? origin.replace(/\/+$/, "") : "";
       if (
         !origin ||
         /^http:\/\/localhost:\d+$/.test(origin) ||
-        /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)
+        /^http:\/\/127\.0\.0\.1:\d+$/.test(origin) ||
+        allowedOrigins.includes(normalizedOrigin)
       ) {
         callback(null, true);
       } else {
@@ -82,12 +93,13 @@ if (process.env.NODE_ENV === "production") {
   app.use(express.static(distPath));
   app.get("*", (req, res) => {
     if (
-      !req.path.startsWith("/api") &&
-      !req.path.startsWith("/uploads") &&
-      !req.path.startsWith("/policy-documents")
+      req.path.startsWith("/api") ||
+      req.path.startsWith("/uploads") ||
+      req.path.startsWith("/policy-documents")
     ) {
-      res.sendFile(path.join(distPath, "index.html"));
+      return res.status(404).json({ success: false, message: "Resource not found" });
     }
+    return res.sendFile(path.join(distPath, "index.html"));
   });
 }
 
