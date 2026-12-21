@@ -71,7 +71,6 @@ export default function AdminDashboard() {
   const [claims, setClaims] = useState([]);
   const [policies, setPolicies] = useState([]);
   const [customers, setCustomers] = useState([]);
-  const [statsData, setStatsData] = useState(null);
 
   // Filters and Search
   const [claimStatusFilter, setClaimStatusFilter] = useState("all");
@@ -143,11 +142,10 @@ export default function AdminDashboard() {
     try {
       setDataLoading(true);
 
-      const [claimsRes, policiesRes, customersRes, statsRes, analyticsRes, reportsRes, notifsRes] = await Promise.allSettled([
+      const [claimsRes, policiesRes, customersRes, analyticsRes, reportsRes, notifsRes] = await Promise.allSettled([
         api.get("/claim/all"),
         api.get("/policy"),
         api.get("/user/getAllCustomer"),
-        api.get("/status/stats"),
         api.get("/reports/analytics"),
         api.get("/reports/list"),
         api.get(`/notifications?userId=${user?.id || ""}`),
@@ -163,10 +161,6 @@ export default function AdminDashboard() {
 
       if (customersRes.status === "fulfilled" && customersRes.value.data?.success) {
         setCustomers(customersRes.value.data.customers || []);
-      }
-
-      if (statsRes.status === "fulfilled" && statsRes.value.data) {
-        setStatsData(statsRes.value.data);
       }
 
       if (analyticsRes.status === "fulfilled" && analyticsRes.value.data?.success) {
@@ -188,7 +182,7 @@ export default function AdminDashboard() {
     } finally {
       setDataLoading(false);
     }
-  }, []);
+  }, [user?.id]);
 
   // Report & Notification Action Handlers
   const handleDownloadReportPDF = async (reportId) => {
@@ -240,7 +234,7 @@ export default function AdminDashboard() {
         toast.success("Report deleted from archive");
         setReportsList((prev) => prev.filter((r) => r.id !== reportId));
       }
-    } catch (err) {
+    } catch {
       toast.error("Failed to delete report");
     }
   };
@@ -274,7 +268,7 @@ export default function AdminDashboard() {
       setNotifications((prev) => prev.map((n) => ({ ...n, status: "read" })));
       setUnreadNotifCount(0);
       toast.success("All notifications marked as read");
-    } catch (err) {
+    } catch {
       toast.error("Failed to mark notifications as read");
     }
   };
@@ -327,7 +321,9 @@ export default function AdminDashboard() {
           setNotifications(notifs);
           setUnreadNotifCount(notifs.filter((n) => n.status === "unread").length);
         }
-      } catch (e) {}
+      } catch {
+        // Ignore transient polling failures
+      }
     }, 15000);
     return () => clearInterval(interval);
   }, [isAuthenticated, user]);
@@ -425,7 +421,7 @@ export default function AdminDashboard() {
       a.remove();
       window.URL.revokeObjectURL(url);
       toast.success("Policy certificate downloaded.");
-    } catch (err) {
+    } catch {
       toast.error("Failed to download policy PDF.");
     } finally {
       setDownloadingPolicyId(null);
@@ -448,7 +444,7 @@ export default function AdminDashboard() {
       a.remove();
       window.URL.revokeObjectURL(url);
       toast.success("Settlement authorization letter downloaded.");
-    } catch (err) {
+    } catch {
       toast.error("Could not download settlement notice PDF.");
     }
   };
@@ -460,7 +456,7 @@ export default function AdminDashboard() {
       setShowLogoutConfirm(false);
       toast.success("Signed out of Admin Console");
       navigate("/login");
-    } catch (err) {
+    } catch {
       setShowLogoutConfirm(false);
       navigate("/login");
     }
@@ -504,10 +500,27 @@ export default function AdminDashboard() {
 
   // Actual System Data for Graphs and Charts
   const chartData = useMemo(() => {
-    // 1. Group policies by type for financial comparison
+    const normalizePlanName = (raw) => {
+      const val = String(raw || "").trim().toLowerCase();
+      if (!val) return "Standard";
+      if (val.includes("comprehensive") || val.includes("full") || val.includes("premium")) return "Comprehensive";
+      if (val.includes("basic") || val.includes("third") || val.includes("liability")) return "Basic";
+      if (val.includes("standard")) return "Standard";
+      return String(raw).trim().replace(/^\w/, (ch) => ch.toUpperCase());
+    };
+
+    const parsePremium = (p) => {
+      if (p?.premiumAmount !== undefined && p?.premiumAmount !== null) {
+        return Number(p.premiumAmount) || 0;
+      }
+      const cleaned = String(p?.premium || "").replace(/[^0-9.]/g, "");
+      return Number(cleaned) || 0;
+    };
+
+    // 1. Group policies by plan for financial comparison
     const tierMap = {};
     (policies || []).forEach((p) => {
-      const type = (p.type || "Standard Protection").trim();
+      const type = normalizePlanName(p.type || p.policyName);
       if (!tierMap[type]) {
         tierMap[type] = {
           tier: type,
@@ -516,13 +529,15 @@ export default function AdminDashboard() {
           policyCount: 0,
         };
       }
-      tierMap[type].collectedPremiums += Number(p.premium || 0);
+      tierMap[type].collectedPremiums += parsePremium(p);
       tierMap[type].policyCount += 1;
     });
 
-    // Attribute approved claims to policy type
+    // Attribute approved claims to plan type
     (claims || []).forEach((c) => {
-      const claimType = (c.policy?.type || c.type || "Standard Protection").trim();
+      const claimType = normalizePlanName(
+        c.policyType || c.policy?.type || c.policyName || c.policy?.name || c.type
+      );
       const amount = ["approved", "paid"].includes((c.status || "").toLowerCase())
         ? Number(c.amount || 0)
         : 0;
@@ -534,12 +549,25 @@ export default function AdminDashboard() {
       }
     });
 
-    let financialBars = Object.values(tierMap);
+    const PLAN_COLORS = {
+      Comprehensive: "#3b82f6",
+      Standard: "#10b981",
+      Basic: "#8b5cf6",
+      Auto: "#06b6d4",
+    };
+    const FALLBACK_COLORS = ["#3b82f6", "#10b981", "#8b5cf6", "#06b6d4", "#ec4899"];
+
+    let financialBars = Object.values(tierMap).map((b, idx) => ({
+      ...b,
+      collectedPremiums: Math.round(b.collectedPremiums),
+      claimsPaid: Math.round(b.claimsPaid),
+      color: PLAN_COLORS[b.tier] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length],
+    }));
     if (financialBars.length === 0) {
       financialBars = [
-        { tier: "Comprehensive", collectedPremiums: 34500, claimsPaid: 18200, policyCount: 8 },
-        { tier: "Standard", collectedPremiums: 19800, claimsPaid: 8400, policyCount: 5 },
-        { tier: "Basic Liability", collectedPremiums: 7200, claimsPaid: 2100, policyCount: 3 },
+        { tier: "Comprehensive", collectedPremiums: 0, claimsPaid: 0, policyCount: 0, color: "#3b82f6" },
+        { tier: "Standard", collectedPremiums: 0, claimsPaid: 0, policyCount: 0, color: "#10b981" },
+        { tier: "Basic", collectedPremiums: 0, claimsPaid: 0, policyCount: 0, color: "#8b5cf6" },
       ];
     }
 
@@ -557,12 +585,11 @@ export default function AdminDashboard() {
       }));
     }
 
-    // 2. Policy Distribution for Donut Chart
-    const PALETTE = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899"];
+    // 2. Policy Distribution for Donut Chart (matching plan colors)
     const pieData = Object.entries(tierMap).map(([name, data], idx) => ({
       name,
       value: data.policyCount,
-      color: PALETTE[idx % PALETTE.length],
+      color: PLAN_COLORS[name] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length],
     }));
 
     // 3. Claims Status Funnel
@@ -1439,17 +1466,17 @@ export default function AdminDashboard() {
         {activeTab === "reports" && (
           <div className="space-y-6">
             {/* Header & Description */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 bg-blue-50 border border-blue-200 rounded-xl text-blue-600">
+                    <div className="p-2 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 rounded-xl text-blue-600 dark:text-blue-400">
                       <BarChart3 className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-slate-900 tracking-tight">Executive Reports & Risk Analytics</h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Real-time loss ratio audit, claims disbursement summaries, and official PDF generation.
+                      <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Reports & Summary</h2>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        See money collected, claims paid out, and download PDF reports.
                       </p>
                     </div>
                   </div>
@@ -1462,92 +1489,92 @@ export default function AdminDashboard() {
                     className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-500/20 transition disabled:opacity-50"
                   >
                     <Download className="w-4 h-4" />
-                    <span>Download Instant PDF Audit</span>
+                    <span>Download PDF</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Live Analytics KPI Tiles */}
+            {/* Simple Summary Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Underwriting Loss Ratio</span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Payout Ratio</span>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap ${
                     Number(analyticsData?.lossRatio || 0) > 80
-                      ? "bg-rose-50 text-rose-700 border border-rose-200"
-                      : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                      ? "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60"
+                      : "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60"
                   }`}>
-                    {Number(analyticsData?.lossRatio || 0) < 60 ? "Optimal Risk" : "Elevated Risk"}
+                    {Number(analyticsData?.lossRatio || 0) < 60 ? "Healthy" : Number(analyticsData?.lossRatio || 0) <= 80 ? "Watch" : "High"}
                   </span>
                 </div>
-                <div className="text-2xl font-black text-slate-900 mt-2">
+                <div className="text-2xl font-black text-slate-900 dark:text-white mt-2">
                   {analyticsData?.lossRatio || "0.0"}%
                 </div>
-                <p className="text-xs text-slate-500 mt-1">Claims paid vs. collected premiums</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Claims paid ÷ money collected</p>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Premiums Collected</span>
-                  <DollarSign className="w-4 h-4 text-emerald-600" />
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Money Collected</span>
+                  <DollarSign className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 </div>
-                <div className="text-2xl font-black text-emerald-600 mt-2">
+                <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-2">
                   ${Number(analyticsData?.totalPremiumCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
-                <p className="text-xs text-slate-500 mt-1">Gross paid customer policy revenue</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Total from customer policies</p>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Claims Payouts Disbursed</span>
-                  <TrendingUp className="w-4 h-4 text-amber-600" />
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Claims Paid Out</span>
+                  <TrendingUp className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 </div>
-                <div className="text-2xl font-black text-amber-600 mt-2">
+                <div className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-2">
                   ${Number(analyticsData?.totalClaimsPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
-                <p className="text-xs text-slate-500 mt-1">{analyticsData?.approvedClaimsCount || 0} approved settlement notices</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{analyticsData?.approvedClaimsCount || 0} approved claims</p>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Active Policy Portfolio</span>
-                  <ShieldCheck className="w-4 h-4 text-blue-600" />
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Active Policies</span>
+                  <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 </div>
-                <div className="text-2xl font-black text-slate-900 mt-2">
+                <div className="text-2xl font-black text-slate-900 dark:text-white mt-2">
                   {analyticsData?.activePoliciesCount || 0}
                 </div>
-                <p className="text-xs text-slate-500 mt-1">Across {analyticsData?.totalCustomers || 0} policyholders</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Across {analyticsData?.totalCustomers || 0} customers</p>
               </div>
             </div>
 
-            {/* Interactive Graphical Reports & Analytics Studio */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            {/* Charts Overview */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-                    <h3 className="text-base font-bold text-slate-900 tracking-tight">
-                      Visual Underwriting & Loss Ratio Analytics
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
+                      Charts Overview
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Live telemetry charts generated directly from active database policy records and claims disbursements.
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Quick view of money, policies, and claims.
                   </p>
                 </div>
 
-                {/* Timeframe & Dataset Filters */}
-                <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                {/* Timeframe Filter */}
+                <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
                   <button
                     type="button"
                     onClick={() => setChartTimeframe("all")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                       chartTimeframe === "all"
                         ? "bg-blue-600 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
-                    All Historical
+                    All Time
                   </button>
                   <button
                     type="button"
@@ -1555,7 +1582,7 @@ export default function AdminDashboard() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                       chartTimeframe === "90d"
                         ? "bg-blue-600 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
                     Last 90 Days
@@ -1566,7 +1593,7 @@ export default function AdminDashboard() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                       chartTimeframe === "30d"
                         ? "bg-blue-600 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
                     Last 30 Days
@@ -1576,29 +1603,26 @@ export default function AdminDashboard() {
 
               {/* Dual Graphs Row */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Chart 1: Financial Performance by Plan Tier */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-                  <div className="flex items-center justify-between mb-4">
+                {/* Chart 1: Money Collected vs Claims Paid */}
+                <div className="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-5">
+                  <div className="flex items-center justify-between gap-2 mb-4">
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                        <span>Premiums Collected vs. Claims Paid</span>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                        Collected vs. Paid Out
                       </h4>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
-                        Breakdown of revenue ($) vs payouts ($) across policy tiers
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        Compare money in and claims paid by plan
                       </p>
                     </div>
-                    <span className="text-[10px] font-mono text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full border border-blue-200 font-semibold">
-                      Actual System Data
-                    </span>
                   </div>
 
                   <div className="h-72 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart
                         data={chartData.financialBars}
-                        margin={{ top: 10, right: 10, left: -10, bottom: 5 }}
+                        margin={{ top: 10, right: 10, left: 4, bottom: 5 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.8} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.35} />
                         <XAxis dataKey="tier" stroke="#64748b" fontSize={11} tickLine={false} />
                         <YAxis
                           stroke="#64748b"
@@ -1617,7 +1641,9 @@ export default function AdminDashboard() {
                           }}
                           formatter={(value, name) => [
                             `$${Number(value).toLocaleString()}`,
-                            name === "collectedPremiums" ? "Premiums Collected" : "Claims Payouts",
+                            name === "Money Collected" || name === "collectedPremiums"
+                              ? "Money Collected"
+                              : "Claims Paid",
                           ]}
                         />
                         <Legend
@@ -1625,14 +1651,14 @@ export default function AdminDashboard() {
                         />
                         <Bar
                           dataKey="collectedPremiums"
-                          name="Premiums Collected"
-                          fill="#3b82f6"
+                          name="Money Collected"
+                          fill="#10b981"
                           radius={[6, 6, 0, 0]}
                         />
                         <Bar
                           dataKey="claimsPaid"
                           name="Claims Paid"
-                          fill="#f59e0b"
+                          fill="#f97316"
                           radius={[6, 6, 0, 0]}
                         />
                       </BarChart>
@@ -1640,19 +1666,19 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                {/* Chart 2: Policy Plan Portfolio Distribution */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-                  <div className="flex items-center justify-between mb-4">
+                {/* Chart 2: Policies by Plan */}
+                <div className="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-5">
+                  <div className="flex items-center justify-between gap-2 mb-4">
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                        <span>Policy Portfolio Distribution</span>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                        Policies by Plan
                       </h4>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
-                        Share of active customer policies by insurance tier
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        How many policies are in each plan
                       </p>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-200 font-semibold">
-                      {policies.length} Active Policies
+                    <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/60 shrink-0 whitespace-nowrap">
+                      {policies.length} Policies
                     </span>
                   </div>
 
@@ -1696,19 +1722,19 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              {/* Chart 3: Claims Status & Adjudication Funnel */}
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-                <div className="flex items-center justify-between mb-4">
+              {/* Chart 3: Claims by Status */}
+              <div className="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-5">
+                <div className="flex items-center justify-between gap-2 mb-4">
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">
-                      Claims Adjudication Pipeline & Resolution
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                      Claims by Status
                     </h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      Volume count across current incident settlement workflow stages
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      Number of claims in each stage
                     </p>
                   </div>
-                  <span className="text-[10px] font-mono text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full border border-purple-200 font-semibold">
-                    {claims.length} Total Claims Filed
+                  <span className="text-[10px] font-semibold text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/60 px-2.5 py-1 rounded-full border border-purple-200 dark:border-purple-800/60 shrink-0 whitespace-nowrap">
+                    {claims.length} Total Claims
                   </span>
                 </div>
 
@@ -1743,36 +1769,36 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            {/* Report Generation Studio */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-              <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <Plus className="w-4 h-4 text-blue-600" />
-                <span>Archive New Audit Report Snapshot</span>
+            {/* Save a Report */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                <Plus className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <span>Save a Report</span>
               </h3>
 
               <form onSubmit={handleGenerateReport} className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">Audit Report Type</label>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Report Type</label>
                   <select
                     value={reportType}
                     onChange={(e) => setReportType(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white transition"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 transition"
                   >
-                    <option value="FINANCIAL_LOSS_RATIO">Financial & Loss Ratio Audit</option>
-                    <option value="CLAIMS_ADJUDICATION">Claims Adjudication Breakdown</option>
-                    <option value="POLICY_PORTFOLIO">Policy Portfolio Tier Distribution</option>
-                    <option value="EXECUTIVE_ANNUAL_AUDIT">Comprehensive Annual Audit</option>
+                    <option value="FINANCIAL_LOSS_RATIO">Financial Summary</option>
+                    <option value="CLAIMS_ADJUDICATION">Claims Summary</option>
+                    <option value="POLICY_PORTFOLIO">Policies Summary</option>
+                    <option value="EXECUTIVE_ANNUAL_AUDIT">Yearly Summary</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">Audit Remarks & Notes</label>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Notes (optional)</label>
                   <input
                     type="text"
                     value={reportRemarks}
                     onChange={(e) => setReportRemarks(e.target.value)}
-                    placeholder="e.g. Q4 Executive Underwriting Review"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition"
+                    placeholder="e.g. Monthly review"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition"
                   />
                 </div>
 
@@ -1785,12 +1811,12 @@ export default function AdminDashboard() {
                     {generatingReport ? (
                       <>
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                        <span>Compiling Audit Snapshot...</span>
+                        <span>Saving...</span>
                       </>
                     ) : (
                       <>
                         <Plus className="w-3.5 h-3.5" />
-                        <span>Save & Archive Snapshot</span>
+                        <span>Save Report</span>
                       </>
                     )}
                   </button>
@@ -1798,46 +1824,51 @@ export default function AdminDashboard() {
               </form>
             </div>
 
-            {/* Historical Reports Archive Table */}
-            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-              <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
+            {/* Saved Reports Table */}
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+              <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/60">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Archived Audit Reports</h3>
-                  <p className="text-xs text-slate-500">Formal underwriting audit history stored in database</p>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">Saved Reports</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Past reports you can download anytime</p>
                 </div>
-                <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">
-                  {reportsList.length} Archived
+                <span className="text-xs font-semibold bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
+                  {reportsList.length} Saved
                 </span>
               </div>
 
               {reportsList.length === 0 ? (
                 <div className="p-12 text-center">
                   <BarChart3 className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-                  <p className="text-sm text-slate-700 font-semibold">No archived reports yet</p>
-                  <p className="text-xs text-slate-400 mt-1">Generate your first audit snapshot using the form above.</p>
+                  <p className="text-sm text-slate-700 dark:text-slate-200 font-semibold">No saved reports yet</p>
+                  <p className="text-xs text-slate-400 mt-1">Use the form above to save your first report.</p>
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase text-[10px] tracking-wider font-bold">
-                        <th className="py-3 px-4">Report ID</th>
-                        <th className="py-3 px-4">Audit Type</th>
-                        <th className="py-3 px-4">Generated Date</th>
-                        <th className="py-3 px-4">Remarks</th>
+                      <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-slate-600 dark:text-slate-400 uppercase text-[10px] tracking-wider font-bold">
+                        <th className="py-3 px-4">ID</th>
+                        <th className="py-3 px-4">Type</th>
+                        <th className="py-3 px-4">Date</th>
+                        <th className="py-3 px-4">Notes</th>
                         <th className="py-3 px-4 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {reportsList.map((r) => (
-                        <tr key={r.id} className="hover:bg-slate-50/70 transition-colors">
-                          <td className="py-3.5 px-4 font-mono font-bold text-blue-600">{r.id}</td>
+                        <tr key={r.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                          <td className="py-3.5 px-4 font-mono font-bold text-blue-600 dark:text-blue-400">{r.id}</td>
                           <td className="py-3.5 px-4">
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                              {(r.type || "AUDIT").replace(/_/g, " ")}
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">
+                              {(r.type || "REPORT")
+                                .replace("FINANCIAL_LOSS_RATIO", "Financial")
+                                .replace("CLAIMS_ADJUDICATION", "Claims")
+                                .replace("POLICY_PORTFOLIO", "Policies")
+                                .replace("EXECUTIVE_ANNUAL_AUDIT", "Yearly")
+                                .replace(/_/g, " ")}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 text-slate-700 font-medium">
+                          <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-medium">
                             {new Date(r.generatedDate).toLocaleDateString([], {
                               year: "numeric",
                               month: "short",
@@ -1847,16 +1878,16 @@ export default function AdminDashboard() {
                               {new Date(r.generatedDate).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 text-slate-600 max-w-xs truncate">
-                            {r.remarks || "Standard automated audit"}
+                          <td className="py-3.5 px-4 text-slate-600 dark:text-slate-400 max-w-xs truncate">
+                            {r.remarks || "—"}
                           </td>
                           <td className="py-3.5 px-4 text-right">
                             <div className="flex items-center justify-end gap-2">
                               <button
                                 onClick={() => handleDownloadReportPDF(r.id)}
                                 disabled={downloadingReportId === r.id}
-                                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition flex items-center gap-1.5"
-                                title="Download Official PDF"
+                                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 transition flex items-center gap-1.5"
+                                title="Download PDF"
                               >
                                 {downloadingReportId === r.id ? (
                                   <RefreshCw className="w-3 h-3 animate-spin" />

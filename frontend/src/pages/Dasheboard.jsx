@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import {
   Shield,
@@ -52,7 +52,6 @@ export default function Dashboard() {
   const [policies, setPolicies] = useState([]);
   const [claims, setClaims] = useState([]);
   const [viewingClaim, setViewingClaim] = useState(null);
-  const [profileData, setProfileData] = useState(null);
 
   // Notifications and Reports States
   const [notifications, setNotifications] = useState([]);
@@ -178,7 +177,6 @@ export default function Dashboard() {
       if (profileRes.status === "fulfilled" && profileRes.value.data?.success) {
         const u = profileRes.value.data.userProfile;
         if (u) {
-          setProfileData(u);
           const p = u.profile || {};
           setProfileForm({
             firstName: u.firstName || "",
@@ -203,7 +201,7 @@ export default function Dashboard() {
     } finally {
       setDataLoading(false);
     }
-  }, []);
+  }, [user?.id]);
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
@@ -276,7 +274,7 @@ export default function Dashboard() {
       setShowLogoutConfirm(false);
       toast.success("Logged out successfully");
       navigate("/");
-    } catch (err) {
+    } catch {
       setShowLogoutConfirm(false);
       navigate("/");
     }
@@ -566,7 +564,7 @@ export default function Dashboard() {
       a.remove();
       window.URL.revokeObjectURL(url);
       toast.success("Policy document downloaded.");
-    } catch (err) {
+    } catch {
       toast.error("Could not download policy PDF. Please try again.");
     } finally {
       setDownloadingPolicyId(null);
@@ -2779,9 +2777,9 @@ export default function Dashboard() {
       {/* MODAL 2: FILE NEW CLAIM */}
       {/* ========================================================= */}
       {showClaimModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative my-8 text-slate-800">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-xl w-full max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden shadow-2xl relative text-slate-800">
+            <div className="flex items-center justify-between border-b border-slate-100 px-6 sm:px-8 pt-6 sm:pt-7 pb-4 shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
                   <AlertCircle className="w-5 h-5" />
@@ -2802,6 +2800,7 @@ export default function Dashboard() {
             </div>
 
             {vehicles.length === 0 ? (
+              <div className="px-6 sm:px-8 py-6 overflow-y-auto flex-1 min-h-0">
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center space-y-4">
                 <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 mx-auto flex items-center justify-center">
                   <Car className="w-6 h-6" />
@@ -2824,8 +2823,9 @@ export default function Dashboard() {
                   <span>Register Vehicle Now</span>
                 </button>
               </div>
+              </div>
             ) : (
-              <form onSubmit={handleFileClaim} className="space-y-4">
+              <form onSubmit={handleFileClaim} className="space-y-4 overflow-y-auto flex-1 min-h-0 px-6 sm:px-8 pt-5 pb-6 sm:pb-8">
                 {/* 1. Vehicle Selector */}
                 <div>
                   <label className="text-xs font-semibold text-slate-700 block mb-1">
@@ -2909,12 +2909,12 @@ export default function Dashboard() {
                         <div className="space-y-3">
                           <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start gap-2.5">
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                            <div className="text-xs space-y-0.5 flex-1">
-                              <div className="flex items-center justify-between">
-                                <span className="font-semibold text-emerald-800">
+                            <div className="text-xs space-y-0.5 flex-1 min-w-0">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-semibold text-emerald-800 min-w-0">
                                   Active Coverage Verified: {activePolicy.name}
                                 </span>
-                                <span className="bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded text-[10px] font-semibold">
+                                <span className="bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded text-[10px] font-semibold shrink-0 whitespace-nowrap">
                                   Claims: {claimCount} / 3 allowed
                                 </span>
                               </div>

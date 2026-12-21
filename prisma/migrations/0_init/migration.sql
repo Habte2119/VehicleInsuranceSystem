@@ -245,6 +245,60 @@ CREATE UNIQUE INDEX "profile_userId_key" ON "profile"("userId");
 CREATE UNIQUE INDEX "Vehicle_vin_key" ON "Vehicle"("vin");
 
 -- CreateIndex
+CREATE INDEX "Vehicle_customerId_idx" ON "Vehicle"("customerId");
+
+-- CreateIndex
+CREATE INDEX "Payment_customerId_idx" ON "Payment"("customerId");
+
+-- CreateIndex
+CREATE INDEX "Payment_policyId_idx" ON "Payment"("policyId");
+
+-- CreateIndex
+CREATE INDEX "Payment_date_idx" ON "Payment"("date");
+
+-- CreateIndex
+CREATE INDEX "Claim_customerId_idx" ON "Claim"("customerId");
+
+-- CreateIndex
+CREATE INDEX "Claim_policyId_idx" ON "Claim"("policyId");
+
+-- CreateIndex
+CREATE INDEX "Claim_vehicleId_idx" ON "Claim"("vehicleId");
+
+-- CreateIndex
+CREATE INDEX "Claim_status_idx" ON "Claim"("status");
+
+-- CreateIndex
+CREATE INDEX "Notification_customerId_idx" ON "Notification"("customerId");
+
+-- CreateIndex
+CREATE INDEX "Notification_customerId_status_idx" ON "Notification"("customerId", "status");
+
+-- CreateIndex
+CREATE INDEX "Report_adminId_idx" ON "Report"("adminId");
+
+-- CreateIndex
+CREATE INDEX "Quote_userId_idx" ON "Quote"("userId");
+
+-- CreateIndex
+CREATE INDEX "Quote_vehicleId_idx" ON "Quote"("vehicleId");
+
+-- CreateIndex
+CREATE INDEX "AdditionalDriver_quoteId_idx" ON "AdditionalDriver"("quoteId");
+
+-- CreateIndex
+CREATE INDEX "Policy_customerId_idx" ON "Policy"("customerId");
+
+-- CreateIndex
+CREATE INDEX "Policy_vehicleId_idx" ON "Policy"("vehicleId");
+
+-- CreateIndex
+CREATE INDEX "Policy_quoteId_idx" ON "Policy"("quoteId");
+
+-- CreateIndex
+CREATE INDEX "Policy_status_idx" ON "Policy"("status");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "TemporaryQuote_quoteId_key" ON "TemporaryQuote"("quoteId");
 
 -- AddForeignKey

@@ -344,12 +344,15 @@ export const getAllPolicies = async (req, res) => {
       return {
         id: policy.id,
         policyName: policy.name,
+        type: policy.type || "Standard",
         customerName: customerName,
         customerEmail: policy.customer?.email || "",
         vehicleModel: vehicleModel,
         vin: policy.vehicle?.vin || "N/A", // Using VIN instead of license plate
         coverage: `$${policy.coverageAmount?.toLocaleString() || "0"}`,
+        coverageAmount: Number(policy.coverageAmount || 0),
         premium: `$${policy.premiumAmount?.toLocaleString() || "0"}/year`,
+        premiumAmount: Number(policy.premiumAmount || 0),
         status: policy.status || "Unknown",
         startDate: policy.startDate?.toISOString().split("T")[0] || "N/A",
         endDate: policy.endDate?.toISOString().split("T")[0] || "N/A",
@@ -546,80 +549,3 @@ export const deletePolicy = async (req, res) => {
     });
   }
 };
-
-// Get policy by ID for admin
-// export const getPolicyById = async (req, res) => {
-//   try {
-//     const { id } = req.params;
-
-//     const policy = await prisma.policy.findUnique({
-//       where: { id },
-//       include: {
-//         customer: {
-//           select: {
-//             id: true,
-//             firstName: true,
-//             lastName: true,
-//             email: true,
-//           },
-//         },
-//         vehicle: {
-//           select: {
-//             id: true,
-//             model: true,
-//             brand: true,
-//             year: true,
-//             licensePlate: true,
-//           },
-//         },
-//       },
-//     });
-
-//     if (!policy) {
-//       return res.status(404).json({
-//         success: false,
-//         message: "Policy not found",
-//       });
-//     }
-
-//     const formattedPolicy = {
-//       id: policy.id,
-//       name: policy.name,
-//       type: policy.type,
-//       premiumAmount: policy.premiumAmount,
-//       coverageAmount: policy.coverageAmount,
-//       status: policy.status,
-//       startDate: policy.startDate.toISOString().split("T")[0],
-//       endDate: policy.endDate.toISOString().split("T")[0],
-//       coverageDetails: policy.coverageDetails,
-//       termsAndConditions: policy.termsAndConditions,
-//       documentUrl: policy.documentUrl,
-//       customer: policy.customer
-//         ? {
-//             id: policy.customer.id,
-//             name: `${policy.customer.firstName || ""} ${policy.customer.lastName || ""}`.trim(),
-//             email: policy.customer.email,
-//           }
-//         : null,
-//       vehicle: policy.vehicle
-//         ? {
-//             id: policy.vehicle.id,
-//             model: `${policy.vehicle.brand || ""} ${policy.vehicle.model || ""} ${policy.vehicle.year || ""}`.trim(),
-//             licensePlate: policy.vehicle.licensePlate,
-//           }
-//         : null,
-//     };
-
-//     res.json({
-//       success: true,
-//       data: formattedPolicy,
-//     });
-//   } catch (error) {
-//     console.error("Error fetching policy:", error);
-//     res.status(500).json({
-//       success: false,
-//       message: "Failed to fetch policy",
-//       error: process.env.NODE_ENV === "development" ? error.message : undefined,
-//     });
-//   }
-// };

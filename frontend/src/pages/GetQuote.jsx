@@ -386,7 +386,7 @@ export default function GetQuote() {
       a.remove();
       window.URL.revokeObjectURL(url);
       toast.success("Policy document downloaded.");
-    } catch (err) {
+    } catch {
       toast.error("Failed to download PDF.");
     } finally {
       setDownloadingPdf(false);
@@ -998,14 +998,19 @@ export default function GetQuote() {
 
             {/* Deductible Choice */}
             <div className="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-4">
-              <label className="text-sm font-semibold text-slate-900 dark:text-white block">
-                Choose Your Deductible Amount (Out-of-Pocket on Claim)
-              </label>
+              <div>
+                <label className="text-sm font-semibold text-slate-900 dark:text-white block">
+                  Choose Your Deductible Amount (Out-of-Pocket on Claim)
+                </label>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  A higher deductible means you pay more if you file a claim, but your monthly premium is lower.
+                </p>
+              </div>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { amount: 1000, label: "1,000", sub: "Lowest premium (-15%)" },
-                  { amount: 500, label: "500", sub: "Standard balanced choice" },
-                  { amount: 250, label: "250", sub: "Low deductible (+35%)" },
+                  { amount: 250, label: "$250", sub: "Higher monthly premium (+35%)" },
+                  { amount: 500, label: "$500", sub: "Standard monthly premium" },
+                  { amount: 1000, label: "$1,000", sub: "Lowest monthly premium (-15%)" },
                 ].map((d) => (
                   <button
                     type="button"
@@ -1026,31 +1031,74 @@ export default function GetQuote() {
 
             {/* Coverage Features Switches */}
             <div className="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-3">
-              <label className="text-sm font-semibold text-slate-900 dark:text-white block">
-                Coverage Inclusions & Add-Ons
-              </label>
+              <div>
+                <label className="text-sm font-semibold text-slate-900 dark:text-white block">
+                  Coverage Inclusions & Add-Ons
+                </label>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Items marked <strong className="text-emerald-600 dark:text-emerald-400">Included</strong> are already part of your {formData.coverageLevel} Plan; optional add-ons update your estimate.
+                </p>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 {[
-                  { key: "liabilityCoverage", label: "Liability Protection ($100k/$300k)", fee: "Included" },
-                  { key: "collisionCoverage", label: "Collision & Vehicle Repair Damage", fee: "+$18/mo" },
-                  { key: "comprehensiveCoverage", label: "Theft, Fire & Weather Protection", fee: "+$24/mo" },
-                  { key: "roadsideAssistance", label: "24/7 Roadside Assistance & Towing", fee: "+$8/mo" },
-                  { key: "rentalReimbursement", label: "Rental Car Reimbursement Allowance", fee: "+$7/mo" },
+                  {
+                    key: "liabilityCoverage",
+                    label: "Liability Protection ($100k/$300k)",
+                    fee: "Included",
+                    included: true,
+                  },
+                  {
+                    key: "collisionCoverage",
+                    label: "Collision & Vehicle Repair Damage",
+                    fee: formData.coverageLevel === "Basic" ? "+$18/mo" : "Included",
+                    included: formData.coverageLevel !== "Basic",
+                  },
+                  {
+                    key: "comprehensiveCoverage",
+                    label: "Theft, Fire & Weather Protection",
+                    fee: formData.coverageLevel === "Comprehensive" ? "Included" : "+$24/mo",
+                    included: formData.coverageLevel === "Comprehensive",
+                  },
+                  {
+                    key: "roadsideAssistance",
+                    label: "24/7 Roadside Assistance & Towing",
+                    fee: formData.coverageLevel === "Basic" ? "+$8/mo" : "Included",
+                    included: formData.coverageLevel !== "Basic",
+                  },
+                  {
+                    key: "rentalReimbursement",
+                    label: "Rental Car Reimbursement Allowance",
+                    fee: "+$7/mo",
+                    included: false,
+                  },
                 ].map((feat) => (
                   <label
                     key={feat.key}
-                    className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-slate-300 dark:hover:border-slate-600 transition"
+                    className={`flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 transition ${
+                      feat.included
+                        ? "cursor-default opacity-90"
+                        : "cursor-pointer hover:border-slate-300 dark:hover:border-slate-600"
+                    }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <input
                         type="checkbox"
-                        checked={Boolean(formData[feat.key])}
+                        checked={feat.included || Boolean(formData[feat.key])}
+                        disabled={feat.included}
                         onChange={(e) => setFormData({ ...formData, [feat.key]: e.target.checked })}
-                        className="rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500"
+                        className="rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500 disabled:opacity-70"
                       />
                       <span className="text-slate-800 dark:text-slate-200 font-medium">{feat.label}</span>
                     </div>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">{feat.fee}</span>
+                    <span
+                      className={`text-[11px] font-semibold shrink-0 ml-2 ${
+                        feat.included
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : "text-slate-500 dark:text-slate-400"
+                      }`}
+                    >
+                      {feat.fee}
+                    </span>
                   </label>
                 ))}
               </div>

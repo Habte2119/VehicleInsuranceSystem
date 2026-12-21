@@ -89,6 +89,8 @@ model Vehicle {
   policies Policy[]
   claims   Claim[]
   quotes   Quote[]
+
+  @@index([customerId])
 }
 
 model Payment {
@@ -108,6 +110,10 @@ model Payment {
 
   customer User   @relation(fields: [customerId], references: [id], onDelete: Cascade)
   policy   Policy @relation(fields: [policyId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@index([policyId])
+  @@index([date])
 }
 
 model Claim {
@@ -130,6 +136,11 @@ model Claim {
   admin    User?   @relation("AdminClaims", fields: [adminId], references: [id], onDelete: SetNull)
   vehicle  Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
   policy   Policy  @relation(fields: [policyId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@index([policyId])
+  @@index([vehicleId])
+  @@index([status])
 }
 
 model Notification {
@@ -142,6 +153,9 @@ model Notification {
   customerId String
 
   customer User @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@index([customerId, status])
 }
 
 model Report {
@@ -154,6 +168,8 @@ model Report {
   adminId       String?
 
   admin User? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+
+  @@index([adminId])
 }
 
 model Quote {
@@ -197,6 +213,9 @@ model Quote {
   vehicle           Vehicle?           @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
   additionalDrivers AdditionalDriver[]
   policies          Policy[]
+
+  @@index([userId])
+  @@index([vehicleId])
 }
 
 model AdditionalDriver {
@@ -207,6 +226,8 @@ model AdditionalDriver {
   drivingHistory String
 
   quote Quote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+
+  @@index([quoteId])
 }
 
 model Policy {
@@ -237,6 +258,11 @@ model Policy {
   claims   Claim[]
   vehicle  Vehicle?  @relation(fields: [vehicleId], references: [id])
   quote    Quote?    @relation(fields: [quoteId], references: [id], onDelete: SetNull)
+
+  @@index([customerId])
+  @@index([vehicleId])
+  @@index([quoteId])
+  @@index([status])
 }
 
 model TemporaryQuote {

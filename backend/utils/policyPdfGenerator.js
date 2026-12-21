@@ -53,21 +53,29 @@ export const generatePolicyPDF = async (policy, user, vehicle, quote) => {
 
 const generateHeader = (doc) => {
   doc
-    .fillColor("#444444")
+    .fillColor("#1e293b")
+    .font("Helvetica-Bold")
     .fontSize(20)
-    .text("INSURANCE COMPANY", 50, 50, { align: "center" })
-    .fontSize(10)
-    .text("123 Insurance Street", 50, 80, { align: "center" })
-    .text("Addis Ababa, Ethiopia", 50, 95, { align: "center" })
-    .moveDown();
+    .text("INSURANCE COMPANY", 50, 45, { align: "center" })
+    .font("Helvetica")
+    .fillColor("#64748b")
+    .fontSize(9.5)
+    .text("123 Insurance Street, Addis Ababa, Ethiopia", 50, 70, { align: "center" });
+
+  doc
+    .moveTo(50, 90)
+    .lineTo(545, 90)
+    .strokeColor("#cbd5e1")
+    .lineWidth(1)
+    .stroke();
 };
 
 const generatePolicyInfo = (doc, policy, user, vehicle) => {
   doc
-    .fillColor("#444444")
-    .fontSize(16)
-    .text("Policy Information", 50, 130)
-    .moveDown(0.5);
+    .fillColor("#0f172a")
+    .font("Helvetica-Bold")
+    .fontSize(13)
+    .text("Policy Information", 50, 108);
 
   const holderName = user
     ? `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.email || "Valued Policyholder"
@@ -83,37 +91,58 @@ const generatePolicyInfo = (doc, policy, user, vehicle) => {
 
   doc
     .font("Helvetica")
+    .fillColor("#334155")
     .fontSize(10)
-    .text(`Policy Holder: ${holderName}`)
+    .text(`Policy Holder: ${holderName}`, 50, 128)
     .text(`Policy Number: ${policy.id}`)
     .text(`Issue Date: ${issueDateStr}`)
-    .text(`Expiration Date: ${expireDateStr}`)
-    .moveDown();
+    .text(`Expiration Date: ${expireDateStr}`);
 
-  doc.fontSize(12).text("Vehicle Information", { underline: true });
+  // Two-column layout for Vehicle Information & Premium Details to keep everything clean on 1 page
   doc
+    .fillColor("#0f172a")
+    .font("Helvetica-Bold")
+    .fontSize(12)
+    .text("Vehicle Information", 50, 200);
+  doc
+    .font("Helvetica")
+    .fillColor("#334155")
     .fontSize(10)
-    .text(`Make: ${vehicle?.brand || "Registered Vehicle"}`)
+    .text(`Make: ${vehicle?.brand || "Registered Vehicle"}`, 50, 219)
     .text(`Model: ${vehicle?.model || "Standard"}`)
     .text(`Year: ${vehicle?.year || "N/A"}`)
-    .text(`VIN: ${vehicle?.vin || "N/A"}`)
-    .moveDown();
+    .text(`VIN: ${vehicle?.vin || "N/A"}`);
 
-  doc.fontSize(12).text("Premium Details", { underline: true });
   doc
+    .fillColor("#0f172a")
+    .font("Helvetica-Bold")
+    .fontSize(12)
+    .text("Premium Details", 310, 200);
+  doc
+    .font("Helvetica")
+    .fillColor("#334155")
     .fontSize(10)
-    .text(`Base Premium: $${Number(policy.basePrice || 0).toFixed(2)}`)
+    .text(`Base Premium: $${Number(policy.basePrice || 0).toFixed(2)}`, 310, 219)
     .text(`Total Premium: $${Number(policy.premiumAmount || 0).toFixed(2)}`)
     .text(`Billing Cycle: Monthly`);
+
+  doc.x = 50;
+  doc.y = 290;
 };
 
 const generateCoverageDetails = (doc, policy) => {
   doc
-    .addPage()
-    .fillColor("#444444")
-    .fontSize(16)
-    .text("Coverage Details", 50, 50)
-    .moveDown(0.5);
+    .moveTo(50, doc.y)
+    .lineTo(545, doc.y)
+    .strokeColor("#e2e8f0")
+    .lineWidth(0.75)
+    .stroke();
+
+  doc
+    .fillColor("#0f172a")
+    .font("Helvetica-Bold")
+    .fontSize(13)
+    .text("Coverage Details", 50, doc.y + 14);
 
   let coverageDetails;
   try {
@@ -125,43 +154,65 @@ const generateCoverageDetails = (doc, policy) => {
     coverageDetails = { Standard: "Auto insurance coverage" };
   }
 
-  doc.font("Helvetica").fontSize(10);
+  doc.font("Helvetica").fillColor("#334155").fontSize(10).moveDown(0.35);
   for (const [key, value] of Object.entries(coverageDetails)) {
-    doc.text(`${key}: ${String(value)}`);
+    doc.text(`${key}: ${String(value)}`, 50);
   }
 
   if (policy.coverageAmount) {
-    doc.text(`Coverage Limit: $${policy.coverageAmount.toFixed(2)}`);
+    doc.text(`Coverage Limit: $${Number(policy.coverageAmount).toFixed(2)}`, 50);
   }
+
+  doc.moveDown(1);
 };
 
 const generateTerms = (doc, policy) => {
   doc
-    .addPage()
-    .fillColor("#444444")
-    .fontSize(16)
-    .text("Terms and Conditions", 50, 50)
-    .moveDown(0.5);
+    .moveTo(50, doc.y)
+    .lineTo(545, doc.y)
+    .strokeColor("#e2e8f0")
+    .lineWidth(0.75)
+    .stroke();
+
+  doc
+    .fillColor("#0f172a")
+    .font("Helvetica-Bold")
+    .fontSize(13)
+    .text("Terms and Conditions", 50, doc.y + 14);
 
   const terms =
     policy.termsAndConditions ||
     `1. This policy is valid for the term specified above.
-    2. Premium payments must be made on time to maintain coverage.
-    3. Claims must be reported within 30 days of incident.
-    4. Deductibles apply per claim as specified in your policy documents.
-    5. Coverage is subject to the terms and limits outlined in this document.`;
+2. Premium payments must be made on time to maintain coverage.
+3. Claims must be reported within 30 days of incident.
+4. Deductibles apply per claim as specified in your policy documents.
+5. Coverage is subject to the terms and limits outlined in this document.`;
 
-  doc.font("Helvetica").fontSize(10).text(terms, { align: "justify" });
+  doc
+    .font("Helvetica")
+    .fillColor("#334155")
+    .fontSize(9.5)
+    .moveDown(0.35)
+    .text(terms, 50, doc.y, { align: "left", width: 495, lineGap: 3 });
 };
 
 const generateFooter = (doc) => {
   doc
+    .moveTo(50, 742)
+    .lineTo(545, 742)
+    .strokeColor("#e2e8f0")
+    .lineWidth(0.75)
+    .stroke();
+
+  doc
+    .fillColor("#64748b")
+    .font("Helvetica")
     .fontSize(8)
     .text(
       "Thank you for choosing our insurance services. For any questions, please contact our customer service at +251 123 456 789 or email support@insurance.com",
       50,
-      750,
-      { align: "center", width: 500 }
+      752,
+      { align: "center", width: 495, lineBreak: false }
     );
 };
 

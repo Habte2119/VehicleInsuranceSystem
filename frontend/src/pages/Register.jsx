@@ -41,7 +41,8 @@ export default function Register() {
     try {
       setLoading(true);
 
-      const { confirmPassword, ...signupData } = form;
+      const { confirmPassword: _confirmPassword, ...signupData } = form;
+      void _confirmPassword;
       const response = await api.post("/auth/signup", signupData);
 
       toast.success(response.data.message || "Account created successfully.");
