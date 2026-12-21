@@ -4,6 +4,7 @@ import { testDb } from "./config/db.js";
 import helmet from "helmet";
 import morgan from "morgan";
 import cors from "cors";
+
 // import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/authRoutes.js";

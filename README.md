@@ -1,71 +1,153 @@
 # Vehicle Insurance Management System (VIMS)
 
-A modern full-stack web application designed to streamline vehicle insurance operations, including policy lifecycle management, claims adjudication, vehicle registration, and user authentication.
+A full-stack web application for managing vehicle insurance operations, including user authentication, vehicle registration, instant quotes, policy management, claims processing, payments, notifications, PDF document generation, and admin reporting.
 
 ---
 
-## 🛠️ Tech Stack
-- **Runtime & Backend**: Node.js, Express.js
-- **Database & ORM**: PostgreSQL, Prisma ORM
-- **Security & Auth**: JWT (JSON Web Tokens), bcryptjs, HTTP-only Cookies
-- **Frontend (Upcoming)**: React.js, Tailwind CSS, Vite
+## Tech Stack
+
+- **Frontend:** React 19, Vite, Tailwind CSS v4, React Router, TanStack Query, Zustand, Axios, Recharts, Lucide React, Sonner
+- **Backend:** Node.js, Express.js, Helmet, CORS, Morgan, Multer, PDFKit, Nodemailer / Resend
+- **Database & ORM:** PostgreSQL (or Neon serverless PostgreSQL), Prisma ORM 6
+- **Authentication:** JWT stored in HTTP-only cookies, bcryptjs
 
 ---
 
-## 🚀 Project Milestones & Progress
-- [x] **Milestone 1**: Database schema design and Prisma ORM configuration (`prisma/schema.prisma`)
-- [x] **Milestone 2**: Express REST API server, database migrations, and secure authentication module
-- [ ] **Milestone 3 (In Progress)**: Vehicle registration, policy creation, and claims processing services
-- [ ] **Milestone 4**: Interactive client and administrator dashboards
+## Features
+
+- **Public Pages:** Landing page, insurance plans comparison (`/plans`), about us (`/about`), contact form (`/contact`), and instant quote flow (`/get-quote`)
+- **Authentication:** Registration, email verification, login, logout, and password reset
+- **Customer Dashboard (`/dashboard`):** Manage profile, vehicles, quotes, policies, payments, claims, notifications, and downloadable policy/statement PDFs
+- **Admin Dashboard (`/admin`):** Manage users, vehicles, policies, claims review, inquiries, activity logs, and executive reports
 
 ---
 
-## ⚙️ Getting Started & Installation
+## Project Structure
 
-### 1. Prerequisites
+```text
+VehicleInsuranceSystem/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── midleware/
+│   ├── routes/
+│   ├── scripts/
+│   ├── service/
+│   ├── utils/
+│   └── server.js
+├── frontend/
+│   └── src/
+│       ├── components/
+│       ├── layouts/
+│       ├── pages/
+│       ├── store/
+│       └── App.jsx
+├── prisma/
+│   └── schema.prisma
+├── public/
+├── uploads/
+├── .env.example
+└── package.json
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
 - Node.js (v18 or higher)
-- PostgreSQL database (or Neon serverless PostgreSQL)
+- PostgreSQL database (local or Neon serverless PostgreSQL)
 
-### 2. Clone the Repository
+### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/binaluv/VehicleInsuranceSystem.git
 cd VehicleInsuranceSystem
 ```
 
-### 3. Install Dependencies
+### 2. Install Dependencies
+
 ```bash
+# Root / backend dependencies
 npm install
+
+# Frontend dependencies
+npm install --prefix frontend
 ```
 
-### 4. Configure Environment Variables
-Create a `.env` file in the root directory (refer to `.env.example` for reference):
+### 3. Configure Environment Variables
+
+Copy `.env.example` to `.env` in the project root and fill in your values:
+
 ```env
 PORT=3000
-DATABASE_URL="postgresql://username:password@localhost:5432/vims"
-JWT_SECRET="your_secure_jwt_secret"
+NODE_ENV=development
+DATABASE_URL="postgresql://username:password@localhost:5432/vims_database?schema=public"
+JWT_SECRET="your_super_secret_jwt_key_here"
+FRONTEND_URL="http://localhost:5173"
+
+# Optional email settings
+EMAIL_USER="your-notification-email@gmail.com"
+EMAIL_PASS="your-email-app-password"
+API_KEY="your-resend-api-key"
 ```
 
-### 5. Apply Database Migrations
+### 4. Set Up the Database
+
 ```bash
+npx prisma generate
 npx prisma migrate deploy
 ```
 
-### 6. Start the Server
+### 5. Run the Application
+
 ```bash
-# Development mode
+# Start backend (development)
 npm run dev
 
-# Production mode
-npm start
+# Start frontend (in a separate terminal)
+cd frontend
+npm run dev
+```
+
+For a full production build and start:
+
+```bash
+npm run build
+NODE_ENV=production npm start
 ```
 
 ---
 
-## 🔐 Authentication Endpoints (Implemented)
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/api/auth/signup` | Register new user account |
-| `POST` | `/api/auth/login` | Authenticate and issue JWT cookie |
-| `POST` | `/api/auth/logout` | Clear auth token session |
-| `GET` | `/api/auth/verifyemail` | Verify email token |
-| `POST` | `/api/auth/forget-password` | Request password reset |
+## API Routes
+
+| Base Path | Description |
+| :--- | :--- |
+| `/api/auth` | Signup, login, logout, email verification, and password reset |
+| `/api/user` | User management |
+| `/api/profile` | User profile management |
+| `/api/vehicle` | Vehicle registration and management |
+| `/api/quote` | Insurance quotes |
+| `/api/policy` | Policy lifecycle and documents |
+| `/api/payment` | Payments |
+| `/api/claim` | Claims submission and review |
+| `/api/status` | Status tracking |
+| `/api/upload` | File uploads |
+| `/api/notifications` | User notifications |
+| `/api/activity` | Activity logs |
+| `/api/reports` | Reports and PDF exports |
+| `/api/contact` | Contact inquiries |
+
+Static files are served from `/uploads` and `/policy-documents`.
+
+---
+
+## Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Run the backend server with nodemon |
+| `npm start` | Run the backend server with Node.js |
+| `npm run build` | Install dependencies, build the frontend, and generate the Prisma client |
+| `npm run set-admin` | Run `backend/scripts/setAdmin.js` to promote an admin account |

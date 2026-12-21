@@ -579,7 +579,7 @@ export default function AdminDashboard() {
       else if (["under review", "under_review", "investigation"].includes(s)) statusMap["Under Review"] += 1;
       else if (["rejected", "denied"].includes(s)) statusMap.Rejected += 1;
     });
-
+    
     const claimsBarData = Object.entries(statusMap).map(([status, count]) => ({
       status,
       count,

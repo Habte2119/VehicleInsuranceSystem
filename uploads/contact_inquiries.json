@@ -1,5 +1,16 @@
 [
   {
+    "id": "INQ-2026-51949",
+    "name": "VeloSure Admin",
+    "email": "admin@velosure.com",
+    "phone": "251901611602",
+    "subject": "Inquiry for Claim #CLM-2026-75999",
+    "message": "I did not lay about my car",
+    "status": "new",
+    "createdAt": "2026-11-27T09:48:41.650Z",
+    "updatedAt": "2026-11-27T09:48:41.650Z"
+  },
+  {
     "id": "INQ-2026-22421",
     "name": "Yene",
     "email": "sishabte809@gmail.com",
