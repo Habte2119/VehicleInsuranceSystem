@@ -6,6 +6,7 @@
     "dev": "nodemon backend/server.js",
     "start": "node backend/server.js",
     "build": "npm install && npm install --include=dev --prefix frontend && npm run build --prefix frontend && prisma generate",
+    "db:setup": "prisma generate && prisma db push",
     "set-admin": "node backend/scripts/setAdmin.js"
   },
   "keywords": [],

@@ -96,9 +96,10 @@ API_KEY="your-resend-api-key"
 ### 4. Set Up the Database
 
 ```bash
-npx prisma generate
-npx prisma migrate deploy
+npm run db:setup
 ```
+
+This generates the Prisma client and creates all tables in your PostgreSQL database. For a fresh empty database using migrations, you can also run `npx prisma migrate deploy`.
 
 ### 5. Run the Application
 
@@ -150,4 +151,5 @@ Static files are served from `/uploads` and `/policy-documents`.
 | `npm run dev` | Run the backend server with nodemon |
 | `npm start` | Run the backend server with Node.js |
 | `npm run build` | Install dependencies, build the frontend, and generate the Prisma client |
+| `npm run db:setup` | Generate the Prisma client and push the schema to your database |
 | `npm run set-admin` | Run `backend/scripts/setAdmin.js` to promote an admin account |
