@@ -4,7 +4,7 @@ import { testDb } from "./config/db.js";
 import helmet from "helmet";
 import morgan from "morgan";
 import cors from "cors";
-
+//It helps you build backend servers and API endpoints.
 // import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/authRoutes.js";
@@ -72,7 +72,7 @@ app.use(morgan("dev"));
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.use("/policy-documents", express.static(path.join(process.cwd(), "public", "policy-documents")));
 app.use(express.static(path.join(process.cwd(), "public")));
-//endpoints
+//define endpoints
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/vehicle", vehicleRoutes);
@@ -103,8 +103,7 @@ if (process.env.NODE_ENV === "production") {
     return res.sendFile(path.join(distPath, "index.html"));
   });
 }
-
-app.listen(PORT, () => {
-  testDb();
+app.listen (PORT,async() => {
+ await testDb();
   console.log("server running on port " + PORT);
 });

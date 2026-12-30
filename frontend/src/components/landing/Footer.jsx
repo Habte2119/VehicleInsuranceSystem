@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import AbayLogo from "../AbayLogo";
 
 const Footer = () => {
   return (
@@ -7,14 +8,11 @@ const Footer = () => {
       <div className="container px-4 py-12 mx-auto md:px-6">
         <div className="grid gap-8 md:grid-cols-4">
           <div>
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="h-8 w-8 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-sm shadow-sm">
-                V
-              </div>
-              <span className="font-black text-lg text-slate-900 dark:text-white">VIMS</span>
+            <div className="mb-4">
+              <AbayLogo size="sm" subtitle="Share Company • Ethiopia" />
             </div>
             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-              Automated vehicle insurance protection, instant claims adjudication, and digital underwriting for modern drivers.
+              Abay Insurance S.C. — Automated vehicle insurance protection, fast claims adjudication, and digital underwriting across Ethiopia.
             </p>
           </div>
 
@@ -83,7 +81,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-slate-200 dark:border-slate-800/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-500 gap-2">
-          <p>© {new Date().getFullYear()} VIMS Insurance System. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Abay Insurance S.C. All rights reserved.</p>
           <p>Protected by 256-bit SSL encryption & automated fraud validation.</p>
         </div>
       </div>

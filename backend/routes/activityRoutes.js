@@ -1,8 +1,9 @@
 import express from "express";
 import { getRecentActivity } from "../controllers/activityController.js";
+import { verifyToken } from "../midleware/verifyToken.js";
 
 const router = express.Router();
 
-router.get("/recent", getRecentActivity);
+router.get("/recent", verifyToken, getRecentActivity);
 
 export default router;

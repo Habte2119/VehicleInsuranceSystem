@@ -37,12 +37,12 @@ export const sendVerificationEmail = async (email, code) => {
   const { user, pass, apiKey } = getCredentials();
 
   console.log("\n" + "=".repeat(55));
-  console.log("🔐 [VIMS EMAIL DISPATCH]");
+  console.log("🔐 [ABAY INSURANCE EMAIL DISPATCH]");
   console.log(`📧 Recipient: ${email}`);
   console.log(`👤 Sender Account: ${user || "NOT CONFIGURED"}`);
   console.log("=".repeat(55) + "\n");
 
-  const textBody = `Your VIMS verification code is: ${code}\n\nEnter this 6-digit code on the verification screen to activate your account. This code expires in 24 hours.`;
+  const textBody = `Your Abay Insurance verification code is: ${code}\n\nEnter this 6-digit code on the verification screen to activate your account. This code expires in 24 hours.`;
 
   const emailHtml = `
     <!DOCTYPE html>
@@ -50,12 +50,12 @@ export const sendVerificationEmail = async (email, code) => {
     <head>
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>VIMS Verification</title>
+      <title>Abay Insurance Verification</title>
     </head>
     <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; padding: 20px; margin: 0;">
       <div style="max-width: 500px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 32px 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
         <div style="text-align: center; margin-bottom: 24px;">
-          <h2 style="color: #0f172a; margin: 0; font-size: 22px; font-weight: 700;">VIMS Account Verification</h2>
+          <h2 style="color: #0f172a; margin: 0; font-size: 22px; font-weight: 700;">Abay Insurance Account Verification</h2>
           <p style="color: #64748b; font-size: 14px; margin-top: 8px;">Please enter the verification code below on your screen to complete your registration:</p>
         </div>
 
@@ -64,12 +64,12 @@ export const sendVerificationEmail = async (email, code) => {
         </div>
 
         <p style="color: #64748b; font-size: 13px; text-align: center; line-height: 1.5; margin: 16px 0;">
-          This code expires in 24 hours. If you did not create a VIMS account, please disregard this message.
+          This code expires in 24 hours. If you did not create an Abay Insurance account, please disregard this message.
         </p>
 
         <div style="border-top: 1px solid #e2e8f0; margin-top: 24px; padding-top: 16px; text-align: center;">
           <p style="color: #94a3b8; font-size: 12px; margin: 0;">
-            VIMS Vehicle Insurance System
+            Abay Insurance S.C. — Vehicle Insurance System
           </p>
         </div>
       </div>
@@ -82,9 +82,9 @@ export const sendVerificationEmail = async (email, code) => {
     try {
       const transporter = createGmailTransporter();
       const response = await transporter.sendMail({
-        from: `"VIMS" <${user}>`,
+        from: `"Abay Insurance" <${user}>`,
         to: email,
-        subject: `Your VIMS verification code: ${code}`,
+        subject: `Your Abay Insurance verification code: ${code}`,
         text: textBody,
         html: emailHtml,
       });
@@ -102,9 +102,9 @@ export const sendVerificationEmail = async (email, code) => {
     try {
       const resend = new Resend(apiKey);
       const resendRes = await resend.emails.send({
-        from: "VIMS <onboarding@resend.dev>",
+        from: "Abay Insurance <onboarding@resend.dev>",
         to: email,
-        subject: `Your VIMS Verification Code: ${code}`,
+        subject: `Your Abay Insurance Verification Code: ${code}`,
         html: emailHtml,
       });
       console.log("✅ Verification email dispatched via Resend:", resendRes.id);

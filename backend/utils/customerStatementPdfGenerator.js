@@ -19,8 +19,8 @@ export const generateCustomerStatementPDF = async ({
       lang: "en-US",
       displayTitle: true,
       info: {
-        Title: `VIMS Insurance Statement - ${user?.firstName || "Customer"} ${user?.lastName || ""}`,
-        Author: "VIMS Vehicle Insurance Management System",
+        Title: `Abay Insurance Statement - ${user?.firstName || "Customer"} ${user?.lastName || ""}`,
+        Author: "Abay Insurance S.C.",
         Subject:
           type === "certificate"
             ? "Proof of Insurance Certificate"
@@ -50,8 +50,8 @@ export const generateCustomerStatementPDF = async ({
     const lightBg = "#f8fafc";
 
     const customerName = `${user?.firstName || "Valued"} ${user?.lastName || "Customer"}`.trim();
-    const customerId = user?.id ? String(user.id).slice(0, 12).toUpperCase() : "VIMS-CUST-001";
-    const documentId = `VIMS-${type.toUpperCase().slice(0, 4)}-${Math.floor(100000 + Math.random() * 900000)}`;
+    const customerId = user?.id ? String(user.id).slice(0, 12).toUpperCase() : "ABAY-CUST-001";
+    const documentId = `ABAY-${type.toUpperCase().slice(0, 4)}-${Math.floor(100000 + Math.random() * 900000)}`;
     const issueDate = new Date().toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
@@ -63,7 +63,7 @@ export const generateCustomerStatementPDF = async ({
       .fillColor(primaryNavy)
       .fontSize(22)
       .font("Helvetica-Bold")
-      .text("VIMS VEHICLE INSURANCE", 45, 45, { align: "left" });
+      .text("ABAY INSURANCE S.C.", 45, 45, { align: "left" });
 
     const docTitles = {
       certificate: "OFFICIAL PROOF OF INSURANCE CERTIFICATE",
@@ -205,7 +205,7 @@ export const generateCustomerStatementPDF = async ({
             .font("Helvetica")
             .text(`${v.year || ""} ${v.brand || v.make || "Vehicle"} ${v.model || ""}`.trim(), 55, curY + 5)
             .text(v.plateNumber || v.licensePlate || "Registered", 240, curY + 5)
-            .text(v.vin || "VIN-VERIFIED-VIMS", 340, curY + 5)
+            .text(v.vin || "VIN-VERIFIED-ABAY", 340, curY + 5)
             .text("Insured", 480, curY + 5);
           curY += 20;
         });
@@ -249,7 +249,7 @@ export const generateCustomerStatementPDF = async ({
             .font("Helvetica")
             .text(`${p.name || "Auto Policy"} (${p.id.slice(0, 10)})`, 55, polY + 5)
             .text(p.type || "Comprehensive Auto", 210, polY + 5)
-            .text(`$${Number(p.coverageAmount || 50000).toLocaleString()}`, 340, polY + 5)
+            .text(`${Number(p.coverageAmount || 50000).toLocaleString()} ETB`, 340, polY + 5)
             .text(p.status || "Active", 480, polY + 5);
           polY += 20;
         });
@@ -269,7 +269,7 @@ export const generateCustomerStatementPDF = async ({
       // KPI Metrics Box
       const kpis = [
         { label: "TOTAL CLAIMS FILED", val: `${totalClaimCount}`, col: primaryNavy },
-        { label: "APPROVED & PAID", val: `$${totalDisbursed.toLocaleString()}`, col: emeraldGreen },
+        { label: "APPROVED & PAID", val: `${totalDisbursed.toLocaleString()} ETB`, col: emeraldGreen },
         { label: "PENDING ADJUDICATION", val: `${pendingClaims.length}`, col: amberAlert },
         { label: "LOSS RUN STATUS", val: totalClaimCount === 0 ? "Zero Loss (Prime)" : "Recorded", col: brandBlue },
       ];
@@ -345,7 +345,7 @@ export const generateCustomerStatementPDF = async ({
             .text(String(c.id).slice(0, 10), 55, cY + 7)
             .text(filedDate, 150, cY + 7)
             .text((c.description || "Auto incident report").slice(0, 32), 230, cY + 7)
-            .text(`$${Number(c.amount || 0).toLocaleString()}`, 410, cY + 7)
+            .text(`${Number(c.amount || 0).toLocaleString()} ETB`, 410, cY + 7)
             .text(c.status || "Pending", 480, cY + 7);
           cY += 24;
         });
@@ -358,8 +358,8 @@ export const generateCustomerStatementPDF = async ({
 
       // KPI Grid
       const statKpis = [
-        { label: "TOTAL COVERAGE LIMIT", val: `$${totalCoverage.toLocaleString()}`, col: emeraldGreen },
-        { label: "ANNUAL PREMIUM TOTAL", val: `$${totalPremium.toLocaleString()}`, col: brandBlue },
+        { label: "TOTAL COVERAGE LIMIT", val: `${totalCoverage.toLocaleString()} ETB`, col: emeraldGreen },
+        { label: "ANNUAL PREMIUM TOTAL", val: `${totalPremium.toLocaleString()} ETB`, col: brandBlue },
         { label: "INSURED VEHICLES", val: `${vehicles.length} Units`, col: primaryNavy },
         { label: "ACTIVE POLICIES", val: `${policies.length} Enrolled`, col: slateDark },
       ];
@@ -424,8 +424,8 @@ export const generateCustomerStatementPDF = async ({
             .fontSize(8)
             .font("Helvetica")
             .text(`${p.name || p.type || "Policy"} (${String(p.id).slice(0, 10)})`, 55, curPolY + 5)
-            .text(`$${Number(p.coverageAmount || 0).toLocaleString()}`, 220, curPolY + 5)
-            .text(`$${Number(p.premiumAmount || 0).toLocaleString()}`, 340, curPolY + 5)
+            .text(`${Number(p.coverageAmount || 0).toLocaleString()} ETB`, 220, curPolY + 5)
+            .text(`${Number(p.premiumAmount || 0).toLocaleString()} ETB`, 340, curPolY + 5)
             .text(p.status || "Active", 470, curPolY + 5);
           curPolY += 20;
         });
@@ -485,12 +485,12 @@ export const generateCustomerStatementPDF = async ({
       .fontSize(7.5)
       .font("Helvetica")
       .text(
-        "OFFICIAL ELECTRONIC RECORD: This document is an authentic insurance verification record issued by VIMS Underwriting Core.",
+        "OFFICIAL ELECTRONIC RECORD: This document is an authentic insurance verification record issued by Abay Insurance S.C. Underwriting.",
         45,
         footerY + 10
       )
       .text(
-        "For law enforcement or motor vehicle department verification, contact verification@vims-insurance.com or call 1-800-VIMS-SAFE.",
+        "For verification or inquiries, contact info@abayinsurance.com or visit any Abay Insurance S.C. branch in Ethiopia.",
         45,
         footerY + 21
       );
@@ -499,7 +499,7 @@ export const generateCustomerStatementPDF = async ({
       .fillColor(brandBlue)
       .fontSize(9)
       .font("Helvetica-Bold")
-      .text("VIMS Vehicle Insurance Management System — Officially Underwritten & Verified", 45, footerY + 38);
+      .text("Abay Insurance S.C. — Vehicle Insurance Management System", 45, footerY + 38);
 
     doc.end();
   });

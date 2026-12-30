@@ -12,6 +12,19 @@ import { prisma } from "../config/db.js"; //Added for testing
 const userId = generateUserId();
 const profileId = generateProfileId();
 
+const PASSWORD_RULES = [
+  { label: "at least 8 characters", test: (pw) => pw.length >= 8 },
+  { label: "one uppercase letter (A-Z)", test: (pw) => /[A-Z]/.test(pw) },
+  { label: "one lowercase letter (a-z)", test: (pw) => /[a-z]/.test(pw) },
+  { label: "one number (0-9)", test: (pw) => /[0-9]/.test(pw) },
+  { label: "one special character (!@#$%...)", test: (pw) => /[^A-Za-z0-9]/.test(pw) },
+];
+
+const getPasswordError = (password = "") => {
+  const missing = PASSWORD_RULES.filter((rule) => !rule.test(password)).map((rule) => rule.label);
+  return missing.length > 0 ? `Password must contain ${missing.join(", ")}.` : null;
+};
+
 export const Signup = async (req, res) => {
     const userId = generateUserId();
   const profileId = generateProfileId();
@@ -22,6 +35,11 @@ export const Signup = async (req, res) => {
       return res
         .status(400)
         .json({ success: false, message: "All fields are required!" });
+    }
+
+    const passwordError = getPasswordError(password);
+    if (passwordError) {
+      return res.status(400).json({ success: false, message: passwordError });
     }
 
     const userAlreadyExist = await prisma.user.findUnique({
@@ -153,6 +171,7 @@ export const resendCode = async (req, res) => {
         .json({ success: false, message: "Email is required" });
     }
 
+    // find user by emial
     const user = await prisma.user.findUnique({ where: { email } });
 
     if (!user) {
@@ -307,6 +326,11 @@ export const resetPassword = async (req, res) => {
       return res
         .status(400)
         .json({ success: false, message: "Token and password are required" });
+    }
+
+    const passwordError = getPasswordError(password);
+    if (passwordError) {
+      return res.status(400).json({ success: false, message: passwordError });
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);

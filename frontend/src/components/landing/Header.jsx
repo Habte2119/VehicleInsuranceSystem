@@ -1,11 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import AbayLogo from "../AbayLogo";
 import ThemeToggle from "../ThemeToggle";
+import useThemeStore from "../../store/themeStore";
 
-const Header = () => {
+const Header = ({ showThemeToggle = true }) => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const theme = useThemeStore((state) => state.theme);
+
+  // Keep pages without a theme toggle (Home) always bright
+  useEffect(() => {
+    if (showThemeToggle) return;
+    const root = document.documentElement;
+    root.classList.remove("dark");
+    root.classList.add("light");
+    root.style.colorScheme = "light";
+
+    return () => {
+      if (theme === "dark") {
+        root.classList.add("dark");
+        root.classList.remove("light");
+        root.style.colorScheme = "dark";
+      }
+    };
+  }, [showThemeToggle, theme]);
 
   const navLinks = [
     { label: "Home", to: "/" },
@@ -18,13 +38,8 @@ const Header = () => {
     <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-gray-100 dark:border-slate-800 shadow-sm transition-colors">
       <div className="container flex items-center justify-between h-16 px-4 mx-auto md:px-6">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl bg-blue-600 flex items-center justify-center text-white text-base font-black shadow-md shadow-blue-500/20">
-            V
-          </div>
-          <span className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
-            VIMS
-          </span>
+        <Link to="/" className="flex items-center">
+          <AbayLogo size="md" subtitle="Vehicle Insurance S.C." />
         </Link>
 
         {/* Desktop Navigation */}
@@ -51,8 +66,7 @@ const Header = () => {
 
         {/* Desktop Action Buttons & Mobile Hamburger */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Light / Dark Mode Toggle */}
-          <ThemeToggle size="md" />
+          {showThemeToggle && <ThemeToggle size="md" />}
 
           <Link to="/login" className="inline-block">
             <button className="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold px-3 sm:px-4 py-2 rounded-xl border border-transparent dark:border-slate-700 transition cursor-pointer">

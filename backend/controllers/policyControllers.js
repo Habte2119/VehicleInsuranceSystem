@@ -349,9 +349,9 @@ export const getAllPolicies = async (req, res) => {
         customerEmail: policy.customer?.email || "",
         vehicleModel: vehicleModel,
         vin: policy.vehicle?.vin || "N/A", // Using VIN instead of license plate
-        coverage: `$${policy.coverageAmount?.toLocaleString() || "0"}`,
+        coverage: `${policy.coverageAmount?.toLocaleString() || "0"} ETB`,
         coverageAmount: Number(policy.coverageAmount || 0),
-        premium: `$${policy.premiumAmount?.toLocaleString() || "0"}/year`,
+        premium: `${policy.premiumAmount?.toLocaleString() || "0"} ETB/year`,
         premiumAmount: Number(policy.premiumAmount || 0),
         status: policy.status || "Unknown",
         startDate: policy.startDate?.toISOString().split("T")[0] || "N/A",

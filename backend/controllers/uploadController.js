@@ -18,7 +18,7 @@ export const uploadFiles = async (req, res) => {
 
     const urls = await Promise.all(
       req.files.map(async (file) => {
-        const extension = path.extname(file.originalname);
+        const extension = path.extname(file.originalname || "").toLowerCase();
         const filename = `${uuidv4()}${extension}`;
         const filepath = path.join(uploadDir, filename);
 

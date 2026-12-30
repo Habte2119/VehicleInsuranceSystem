@@ -13,12 +13,12 @@ const getCachedUser = () => {
 const cachedUser = getCachedUser();
 const cachedToken = typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
-const useAuthStore = create((set) => ({
+const useAuthStore = create((set) => ({//
   user: cachedUser,
   isAuthenticated: !!cachedUser && !!cachedToken,
   isLoading: true,
 
-  checkAuth: async () => {
+  checkAuth: async () => {//
     try {
       const response = await api.get("/auth/validate");
 

@@ -17,5 +17,5 @@ router.get("/history", authMiddleware, getPaymentHistory);
 // Get payment receipt
 router.get("/receipt/:paymentId", authMiddleware, getPaymentReceipt);
 // routes/policyRoutes.ts
-router.get("/recent", recentPayment);
+router.get("/recent", authMiddleware, recentPayment);
 export default router;

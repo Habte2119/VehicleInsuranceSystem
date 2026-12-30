@@ -6,6 +6,15 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import api from "../lib/axios";
 import ThemeToggle from "../components/ThemeToggle";
+import AbayLogo from "../components/AbayLogo";
+
+const PASSWORD_CHECKS = [
+  { id: "len", label: "At least 8 characters", test: (pw) => pw.length >= 8 },
+  { id: "upper", label: "One uppercase letter (A-Z)", test: (pw) => /[A-Z]/.test(pw) },
+  { id: "lower", label: "One lowercase letter (a-z)", test: (pw) => /[a-z]/.test(pw) },
+  { id: "num", label: "One number (0-9)", test: (pw) => /[0-9]/.test(pw) },
+  { id: "special", label: "One special character (!@#$%...)", test: (pw) => /[^A-Za-z0-9]/.test(pw) },
+];
 
 export default function Register() {
   const navigate = useNavigate();
@@ -21,6 +30,21 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const checkResults = PASSWORD_CHECKS.map((rule) => ({
+    ...rule,
+    passed: rule.test(form.password),
+  }));
+  const strengthScore = checkResults.filter((rule) => rule.passed).length;
+  const isStrongPassword = strengthScore === PASSWORD_CHECKS.length;
+  const strengthMeta =
+    strengthScore <= 2
+      ? { label: "Weak", barClass: "bg-rose-500", textClass: "text-rose-600 dark:text-rose-400" }
+      : strengthScore === 3
+      ? { label: "Fair", barClass: "bg-amber-500", textClass: "text-amber-600 dark:text-amber-400" }
+      : strengthScore === 4
+      ? { label: "Good", barClass: "bg-blue-500", textClass: "text-blue-600 dark:text-sky-400" }
+      : { label: "Strong", barClass: "bg-emerald-500", textClass: "text-emerald-600 dark:text-emerald-400" };
+
   function handleChange(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
   }
@@ -28,8 +52,11 @@ export default function Register() {
   async function handleSubmit(event) {
     event.preventDefault();
 
-    if (form.password.length < 8) {
-      toast.error("Your password must contain at least 8 characters.");
+    if (!isStrongPassword) {
+      const missing = checkResults
+        .filter((rule) => !rule.passed)
+        .map((rule) => rule.label.toLowerCase());
+      toast.error(`Please create a stronger password: ${missing.join(", ")}.`);
       return;
     }
 
@@ -64,8 +91,7 @@ export default function Register() {
     <main className="auth-page">
       <section className="auth-brand-panel">
         <Link to="/" className="auth-logo">
-          <span className="auth-logo-icon">V</span>
-          VIMS
+          <AbayLogo size="md" subtitle="Share Company • Ethiopia" />
         </Link>
 
         <div className="auth-brand-content">
@@ -111,8 +137,7 @@ export default function Register() {
         <div className="auth-form-wrap">
           <div className="flex items-center justify-between mb-4">
             <Link to="/" className="auth-mobile-logo" style={{ marginBottom: 0 }}>
-              <span className="auth-logo-icon">V</span>
-              VIMS
+              <AbayLogo size="sm" />
             </Link>
             <div className="ml-auto">
               <ThemeToggle size="sm" />
@@ -173,8 +198,8 @@ export default function Register() {
               <input
                 id="registerPassword"
                 name="password"
+                placeholder="Create a password"
                 type={showPassword ? "text" : "password"}
-                placeholder="At least 8 characters"
                 value={form.password}
                 onChange={handleChange}
                 autoComplete="new-password"
@@ -190,6 +215,43 @@ export default function Register() {
               </button>
             </div>
 
+            {/* Live password strength meter & requirements */}
+            {form.password.length > 0 && (
+              <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 space-y-2">
+                <div className="flex items-center justify-between text-xs font-bold">
+                  <span className="text-slate-600 dark:text-slate-300">Password strength</span>
+                  <span className={strengthMeta.textClass}>{strengthMeta.label}</span>
+                </div>
+                <div className="grid grid-cols-5 gap-1">
+                  {[1, 2, 3, 4, 5].map((bar) => (
+                    <div
+                      key={bar}
+                      className={`h-1.5 rounded-full transition-colors ${
+                        bar <= strengthScore
+                          ? strengthMeta.barClass
+                          : "bg-slate-200 dark:bg-slate-700"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 pt-0.5 text-[11px]">
+                  {checkResults.map((rule) => (
+                    <li
+                      key={rule.id}
+                      className={`flex items-center gap-1.5 font-medium ${
+                        rule.passed
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : "text-slate-500 dark:text-slate-400"
+                      }`}
+                    >
+                      <span>{rule.passed ? "✓" : "○"}</span>
+                      <span>{rule.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <label htmlFor="confirmPassword">Confirm password</label>
             <input
               id="confirmPassword"
@@ -201,6 +263,19 @@ export default function Register() {
               autoComplete="new-password"
               required
             />
+            {form.confirmPassword.length > 0 && (
+              <p
+                className={`text-[11px] font-semibold -mt-1 ${
+                  form.password === form.confirmPassword
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : "text-rose-600 dark:text-rose-400"
+                }`}
+              >
+                {form.password === form.confirmPassword
+                  ? "✓ Passwords match"
+                  : "✕ Passwords do not match"}
+              </p>
+            )}
 
             <button type="submit" className="auth-submit" disabled={loading}>
               {loading ? "Creating account..." : "Create account"}

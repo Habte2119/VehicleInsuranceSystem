@@ -31,8 +31,8 @@ export default function Plans() {
       priceAnnualPerMonth: 50,
       annualTotal: 600,
       features: [
-        { label: "Third-party bodily injury liability ($50,000 / $100,000)", included: true },
-        { label: "Third-party property damage ($25,000)", included: true },
+        { label: "Third-party bodily injury liability (50,000 / 100,000 ETB)", included: true },
+        { label: "Third-party property damage (25,000 ETB)", included: true },
         { label: "24/7 Basic roadside assistance (jumpstart, lockout)", included: true },
         { label: "Instant digital proof of insurance card", included: true },
         { label: "Standard claims turnaround (3-5 business days)", included: true },
@@ -58,9 +58,9 @@ export default function Plans() {
       annualTotal: 900,
       features: [
         { label: "Everything in Basic Plan included", included: true },
-        { label: "Full Collision coverage ($500 standard deductible)", included: true },
+        { label: "Full Collision coverage (500 ETB standard deductible)", included: true },
         { label: "Vehicle theft, fire, hail & storm protection", included: true },
-        { label: "Uninsured & underinsured motorist coverage ($100,000)", included: true },
+        { label: "Uninsured & underinsured motorist coverage (100,000 ETB)", included: true },
         { label: "Enhanced roadside towing up to 50 miles", included: true },
         { label: "Fast-track claims processing (24-48 hours)", included: true },
         { label: "Personal accident injury protection (PIP)", included: true },
@@ -85,12 +85,12 @@ export default function Plans() {
       features: [
         { label: "Everything in Standard Plan included", included: true },
         { label: "Zero-deductible windshield & glass repair", included: true },
-        { label: "Rental vehicle reimbursement ($50/day up to 30 days)", included: true },
+        { label: "Rental vehicle reimbursement (50 ETB/day up to 30 days)", included: true },
         { label: "New vehicle replacement guarantee (up to 2 model years)", included: true },
         { label: "Flood, severe weather, animal collision & riot", included: true },
         { label: "VIP 24/7 priority claims adjuster with same-day approvals", included: true },
         { label: "Unlimited distance towing & emergency assistance", included: true },
-        { label: "Personal belongings & pet travel coverage ($1,000)", included: true },
+        { label: "Personal belongings & pet travel coverage (1,000 ETB)", included: true },
         { label: "OEM parts replacement guarantee", included: true },
       ],
       buttonLabel: "Select Comprehensive",
@@ -100,14 +100,14 @@ export default function Plans() {
   ];
 
   const comparisonRows = [
-    { feature: "Bodily Injury Liability", basic: "$50k / $100k", standard: "$100k / $300k", comprehensive: "$250k / $500k" },
-    { feature: "Property Damage Liability", basic: "$25,000", standard: "$50,000", comprehensive: "$100,000" },
-    { feature: "Collision Damage Coverage", basic: false, standard: "Yes ($500 Ded)", comprehensive: "Yes ($250 Ded)" },
+    { feature: "Bodily Injury Liability", basic: "50k / 100k ETB", standard: "100k / 300k ETB", comprehensive: "250k / 500k ETB" },
+    { feature: "Property Damage Liability", basic: "25,000 ETB", standard: "50,000 ETB", comprehensive: "100,000 ETB" },
+    { feature: "Collision Damage Coverage", basic: false, standard: "Yes (500 ETB Ded)", comprehensive: "Yes (250 ETB Ded)" },
     { feature: "Theft, Fire & Weather Protection", basic: false, standard: "Yes", comprehensive: "Yes" },
-    { feature: "Uninsured Motorist Protection", basic: false, standard: "Yes ($100k)", comprehensive: "Yes ($250k)" },
+    { feature: "Uninsured Motorist Protection", basic: false, standard: "Yes (100k ETB)", comprehensive: "Yes (250k ETB)" },
     { feature: "Roadside Assistance & Towing", basic: "10 Miles", standard: "50 Miles", comprehensive: "Unlimited" },
     { feature: "Windshield & Glass Replacement", basic: false, standard: false, comprehensive: "Zero Deductible" },
-    { feature: "Rental Car Reimbursement", basic: false, standard: false, comprehensive: "$50 / day (30 days)" },
+    { feature: "Rental Car Reimbursement", basic: false, standard: false, comprehensive: "50 ETB / day (30 days)" },
     { feature: "New Car Replacement Guarantee", basic: false, standard: false, comprehensive: "Yes (2 Years)" },
     { feature: "Digital Proof of Insurance", basic: "Instant", standard: "Instant", comprehensive: "Instant" },
     { feature: "Claims Adjudication SLA", basic: "3-5 Days", standard: "24-48 Hours", comprehensive: "Same Day VIP" },
@@ -124,7 +124,7 @@ export default function Plans() {
     },
     {
       q: "Can I customize my deductible amount?",
-      a: "Yes. When calculating your quote, you can customize your deductible from $250 up to $1,000 to lower your monthly premium.",
+      a: "Yes. When calculating your quote, you can customize your deductible from 250 ETB up to 1,000 ETB to lower your monthly premium.",
     },
     {
       q: "How do I file a claim if an accident occurs?",
@@ -143,7 +143,7 @@ export default function Plans() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-400/20 text-blue-700 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
             <Shield className="w-3.5 h-3.5" />
-            <span>Official VIMS Coverage Tiers</span>
+            <span>Official Abay Insurance Coverage Tiers</span>
           </div>
 
           <h1 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white max-w-3xl mx-auto">
@@ -219,8 +219,9 @@ export default function Plans() {
                     {/* Price */}
                     <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
                       <div className="flex items-baseline gap-1">
-                        <span className="text-4xl font-black text-slate-900 dark:text-white">
-                          ${price}
+                        <span className="text-4xl font-black text-slate-900 dark:text-white whitespace-nowrap">
+                          {price}
+                          <span className="text-lg font-extrabold text-slate-500 dark:text-slate-400 ml-1.5">ETB</span>
                         </span>
                         <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
                           / month
@@ -228,7 +229,7 @@ export default function Plans() {
                       </div>
                       <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                         {billingCycle === "annual"
-                          ? `Billed annually at $${plan.annualTotal}/year`
+                          ? `Billed annually at ${plan.annualTotal} ETB/year`
                           : "Billed monthly. Cancel or adjust anytime."}
                       </p>
                     </div>
@@ -391,7 +392,7 @@ export default function Plans() {
               </div>
               <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
                 <span>Best match:</span>
-                <span className="text-blue-600 dark:text-blue-400">Basic Liability ($59/mo)</span>
+                <span className="text-blue-600 dark:text-blue-400">Basic Liability (59 ETB/mo)</span>
               </div>
             </div>
 
@@ -409,7 +410,7 @@ export default function Plans() {
               </div>
               <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
                 <span>Best match:</span>
-                <span className="text-blue-600 dark:text-blue-400">Standard Protection ($89/mo)</span>
+                <span className="text-blue-600 dark:text-blue-400">Standard Protection (89 ETB/mo)</span>
               </div>
             </div>
 
@@ -427,7 +428,7 @@ export default function Plans() {
               </div>
               <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
                 <span>Best match:</span>
-                <span className="text-blue-600 dark:text-blue-400">Comprehensive ($139/mo)</span>
+                <span className="text-blue-600 dark:text-blue-400">Comprehensive (139 ETB/mo)</span>
               </div>
             </div>
           </div>

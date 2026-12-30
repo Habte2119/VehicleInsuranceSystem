@@ -4,6 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    proxy: {
+      "/uploads": "http://localhost:3000",
+      "/policy-documents": "http://localhost:3000",
+    },
+  },
   build: {
     rollupOptions: {
       output: {

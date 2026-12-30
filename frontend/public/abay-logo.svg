@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="abayBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B3C78" />
+      <stop offset="100%" stop-color="#1D72C2" />
+    </linearGradient>
+    <linearGradient id="abayWave" x1="12" y1="30" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#E0F2FE" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#abayBg)" />
+  <path
+    d="M32 10L49 17.5V31.5C49 42.5 41.5 50.8 32 54.5C22.5 50.8 15 42.5 15 31.5V17.5L32 10Z"
+    fill="none"
+    stroke="#F5B041"
+    stroke-width="2.6"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M23.5 41.5L31.1 20.5H33.5L41 41.5H36.6L35.1 37H29.4L27.8 41.5H23.5ZM30.6 33.4H33.9L32.3 27.6L30.6 33.4Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M19 45.2C23 42.7 27 42.7 32 45.2C37 47.7 41 47.7 45 45.2"
+    stroke="url(#abayWave)"
+    stroke-width="2.8"
+    stroke-linecap="round"
+  />
+</svg>

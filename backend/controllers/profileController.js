@@ -5,7 +5,9 @@ import { generateProfileId } from "../utils/idGenerator.js";
 import { prisma } from "../config/db.js";
 export const getProfile = async (req, res) => {
   try {
-    const userId = req.query.userId;
+    const requestedUserId = req.query.userId;
+    const isAdmin = req.user?.role === "ADMIN";
+    const userId = isAdmin ? (requestedUserId || req.userId) : req.userId;
 
     if (!userId) {
       return res.status(400).json({
@@ -45,11 +47,12 @@ export const getProfile = async (req, res) => {
     });
   }
 };
-const profileId = generateProfileId();
 // Update user profile
 export const updateProfile = async (req, res) => {
   try {
-    const { userId, profileData, userData } = req.body;
+    const { userId: requestedUserId, profileData = {}, userData = {} } = req.body;
+    const isAdmin = req.user?.role === "ADMIN";
+    const userId = isAdmin ? (requestedUserId || req.userId) : req.userId;
 
     if (!userId) {
       return res.status(400).json({
@@ -58,6 +61,8 @@ export const updateProfile = async (req, res) => {
       });
     }
 
+    const profileId = generateProfileId();
+
     // Update user data
     const updatedUser = await prisma.user.update({
       where: { id: userId },
@@ -65,6 +70,13 @@ export const updateProfile = async (req, res) => {
         firstName: userData.firstName,
         lastName: userData.lastName,
         email: userData.email,
+      },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        email: true,
+        role: true,
       },
     });
 

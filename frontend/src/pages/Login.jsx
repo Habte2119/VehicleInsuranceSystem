@@ -4,7 +4,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import useAuthStore from "../store/authStore";
 import ThemeToggle from "../components/ThemeToggle";
+import AbayLogo from "../components/AbayLogo";
 
+ //store saved login accounts in the browser's localStorage.
 const SAVED_ACCOUNTS_KEY = "vims_saved_accounts_v2";
 const LEGACY_SAVED_ACCOUNTS_KEY = "velosure_saved_accounts_v2";
 
@@ -32,6 +34,8 @@ export default function Login() {
     email: "",
     password: "",
   });
+
+
   const [rememberMe, setRememberMe] = useState(true);
   const [savedAccounts, setSavedAccounts] = useState([]);
   const [selectedEmail, setSelectedEmail] = useState("");
@@ -61,7 +65,8 @@ export default function Login() {
     } catch {
       // ignore
     }
-  }, []);
+  }, 
+  []);
 
   function handleChange(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -165,11 +170,13 @@ export default function Login() {
       } else {
         navigate("/dashboard", { replace: true });
       }
-    } catch (error) {
+    } 
+    catch (error) {
       toast.error(
         error.response?.data?.message || "Login failed. Please try again."
       );
-    } finally {
+    }
+     finally {
       setLoading(false);
     }
   }
@@ -178,8 +185,7 @@ export default function Login() {
     <main className="auth-page">
       <section className="auth-brand-panel">
         <Link to="/" className="auth-logo">
-          <span className="auth-logo-icon">V</span>
-          VIMS
+          <AbayLogo size="md" subtitle="Share Company • Ethiopia" />
         </Link>
 
         <div className="auth-brand-content">
@@ -225,8 +231,7 @@ export default function Login() {
         <div className="auth-form-wrap">
           <div className="flex items-center justify-between mb-4">
             <Link to="/" className="auth-mobile-logo" style={{ marginBottom: 0 }}>
-              <span className="auth-logo-icon">V</span>
-              VIMS
+              <AbayLogo size="sm" />
             </Link>
             <div className="ml-auto">
               <ThemeToggle size="sm" />
@@ -340,6 +345,7 @@ export default function Login() {
               onChange={handleChange}
               autoComplete="email"
               required
+              
             />
 
             <div className="auth-password-heading">
@@ -357,6 +363,7 @@ export default function Login() {
                 onChange={handleChange}
                 autoComplete="current-password"
                 required
+               
               />
               <button
                 type="button"

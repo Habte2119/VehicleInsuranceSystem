@@ -18,7 +18,7 @@ import {
   Car,
   FileText,
   Users,
-  DollarSign,
+  Banknote,
   CheckCircle2,
   Clock,
   XCircle,
@@ -56,9 +56,10 @@ import {
   CheckCheck,
 } from "lucide-react";
 import { toast } from "sonner";
-import api from "../lib/axios";
+import api, { resolveAssetUrl } from "../lib/axios";
 import useAuthStore from "../store/authStore";
 import ThemeToggle from "../components/ThemeToggle";
+import AbayLogo from "../components/AbayLogo";
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -192,7 +193,7 @@ export default function AdminDashboard() {
       const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download", `VIMS-Audit-Report-${reportId}.pdf`);
+      link.setAttribute("download", `Abay-Insurance-Audit-Report-${reportId}.pdf`);
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -364,13 +365,13 @@ export default function AdminDashboard() {
     if (adjudicationStatus === "approved") {
       const parsed = parseFloat(adjudicationAmount);
       if (isNaN(parsed) || parsed <= 0) {
-        toast.error("Please enter a valid settlement payout amount greater than $0.");
+        toast.error("Please enter a valid settlement payout amount greater than 0 ETB.");
         return;
       }
       const maxLimit = Number(selectedClaim.coverageAmount || 0);
       if (maxLimit > 0 && parsed > maxLimit) {
         toast.error(
-          `Cannot approve $${parsed.toLocaleString()}. Payout exceeds the policy coverage limit of $${maxLimit.toLocaleString()}!`
+          `Cannot approve ${parsed.toLocaleString()} ETB. Payout exceeds the policy coverage limit of ${maxLimit.toLocaleString()} ETB!`
         );
         return;
       }
@@ -387,7 +388,7 @@ export default function AdminDashboard() {
 
       if (res.data?.success) {
         if (adjudicationStatus === "approved") {
-          toast.success(`Claim #${selectedClaim.id} Approved! Settlement Payout: $${Number(adjudicationAmount).toLocaleString()}`);
+          toast.success(`Claim #${selectedClaim.id} Approved! Settlement Payout: ${Number(adjudicationAmount).toLocaleString()} ETB`);
         } else if (adjudicationStatus === "denied") {
           toast.success(`Claim #${selectedClaim.id} Denied.`);
         } else {
@@ -710,12 +711,10 @@ export default function AdminDashboard() {
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 lg:px-8 py-3.5 shadow-2xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center font-black text-xl text-white shadow-md shadow-blue-500/20">
-              V
-            </div>
+            <AbayLogo size="lg" showText={false} />
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-lg text-slate-900 tracking-tight">VIMS</span>
+                <span className="font-bold text-lg text-slate-900 tracking-tight">Abay Insurance</span>
                 <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                   Admin Console
                 </span>
@@ -908,12 +907,12 @@ export default function AdminDashboard() {
             <div className="flex items-center justify-between text-slate-500 mb-2">
               <span className="text-xs font-semibold">Claims Payout</span>
               <div className="p-2 rounded-lg bg-blue-50 text-blue-600 border border-blue-200">
-                <DollarSign className="w-4 h-4" />
+                <Banknote className="w-4 h-4" />
               </div>
             </div>
             <div>
               <div className="text-2xl font-bold text-slate-900">
-                ${metrics.totalPayoutSettled.toLocaleString("en-US", { minimumFractionDigits: 0 })}
+                {metrics.totalPayoutSettled.toLocaleString("en-US", { minimumFractionDigits: 0 })} ETB
               </div>
               <p className="text-[11px] text-slate-500 mt-0.5">Total settled</p>
             </div>
@@ -1141,7 +1140,7 @@ export default function AdminDashboard() {
                               {isApproved ? (
                                 <div>
                                   <div className="font-bold text-emerald-600">
-                                    ${Number(claim.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                    {Number(claim.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })} ETB
                                   </div>
                                   <div className="text-[10px] text-emerald-700 font-semibold">
                                     Approved Settlement
@@ -1149,7 +1148,7 @@ export default function AdminDashboard() {
                                 </div>
                               ) : isDenied ? (
                                 <div>
-                                  <div className="font-bold text-slate-400">$0.00</div>
+                                  <div className="font-bold text-slate-400">0.00 ETB</div>
                                   <div className="text-[10px] text-rose-600 font-semibold">
                                     Claim Denied
                                   </div>
@@ -1157,10 +1156,10 @@ export default function AdminDashboard() {
                               ) : (
                                 <div>
                                   <div className="font-bold text-slate-900">
-                                    ${Number(claim.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                    {Number(claim.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })} ETB
                                   </div>
                                   <div className="text-[10px] text-slate-500">
-                                    {claim.amount > 0 ? "Claimed Estimate" : "Under Review"} (Max ${Number(claim.coverageAmount || 0).toLocaleString()})
+                                    {claim.amount > 0 ? "Claimed Estimate" : "Under Review"} (Max {Number(claim.coverageAmount || 0).toLocaleString()} ETB)
                                   </div>
                                 </div>
                               )}
@@ -1517,10 +1516,10 @@ export default function AdminDashboard() {
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Money Collected</span>
-                  <DollarSign className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <Banknote className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-2">
-                  ${Number(analyticsData?.totalPremiumCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  {Number(analyticsData?.totalPremiumCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Total from customer policies</p>
               </div>
@@ -1531,7 +1530,7 @@ export default function AdminDashboard() {
                   <TrendingUp className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 </div>
                 <div className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-2">
-                  ${Number(analyticsData?.totalClaimsPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  {Number(analyticsData?.totalClaimsPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{analyticsData?.approvedClaimsCount || 0} approved claims</p>
               </div>
@@ -1628,7 +1627,8 @@ export default function AdminDashboard() {
                           stroke="#64748b"
                           fontSize={11}
                           tickLine={false}
-                          tickFormatter={(val) => `$${val >= 1000 ? `${(val / 1000).toFixed(0)}k` : val}`}
+                          width={68}
+                          tickFormatter={(val) => `${val >= 1000 ? `${(val / 1000).toFixed(0)}k` : val} ETB`}
                         />
                         <Tooltip
                           contentStyle={{
@@ -1640,7 +1640,7 @@ export default function AdminDashboard() {
                             color: "#0f172a",
                           }}
                           formatter={(value, name) => [
-                            `$${Number(value).toLocaleString()}`,
+                            `${Number(value).toLocaleString()} ETB`,
                             name === "Money Collected" || name === "collectedPremiums"
                               ? "Money Collected"
                               : "Claims Paid",
@@ -1953,7 +1953,7 @@ export default function AdminDashboard() {
                   <span className="text-slate-500 block mb-0.5">Policy & Coverage:</span>
                   <div className="font-semibold text-slate-900">{selectedClaim.policyName}</div>
                   <div className="text-emerald-600 font-bold mt-0.5">
-                    Max Limit: ${Number(selectedClaim.coverageAmount || 0).toLocaleString()}
+                    Max Limit: {Number(selectedClaim.coverageAmount || 0).toLocaleString()} ETB
                   </div>
                 </div>
 
@@ -1995,7 +1995,7 @@ export default function AdminDashboard() {
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs flex items-center justify-between">
                   <span className="text-slate-500">Selected Repair Facility:</span>
                   <span className="font-semibold text-slate-800">
-                    {selectedClaim.details?.customShopName || "VIMS Certified Preferred Partner Network"}
+                    {selectedClaim.details?.customShopName || "Abay Certified Preferred Partner Network"}
                   </span>
                 </div>
               )}
@@ -2022,7 +2022,7 @@ export default function AdminDashboard() {
                     {docs.length > 0 ? (
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
                         {docs.map((docUrl, idx) => {
-                          const fullUrl = docUrl.startsWith("http") ? docUrl : `${docUrl.startsWith("/") ? "" : "/"}${docUrl}`;
+                          const fullUrl = resolveAssetUrl(docUrl);
                           const isImage = /\.(jpg|jpeg|png|webp|gif)$/i.test(docUrl);
 
                           return (
@@ -2111,7 +2111,7 @@ export default function AdminDashboard() {
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
                           <label className="block text-xs font-semibold text-slate-700">
-                            Approved Settlement Payout Amount ($ USD):
+                            Approved Settlement Payout Amount (ETB):
                           </label>
                           {maxLimit > 0 && (
                             <button
@@ -2119,12 +2119,12 @@ export default function AdminDashboard() {
                               onClick={() => setAdjudicationAmount(String(maxLimit))}
                               className="text-[11px] font-semibold text-blue-600 hover:text-blue-700 transition underline underline-offset-2"
                             >
-                              Cap at Max Policy Limit (${maxLimit.toLocaleString()})
+                              Cap at Max Policy Limit ({maxLimit.toLocaleString()} ETB)
                             </button>
                           )}
                         </div>
                         <div className="relative">
-                          <DollarSign className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                          <Banknote className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
                           <input
                             type="number"
                             step="0.01"
@@ -2150,7 +2150,7 @@ export default function AdminDashboard() {
                                 Limit Exceeded: Payout cannot exceed policy coverage limit!
                               </div>
                               <div className="text-[11px] text-rose-700 mt-0.5">
-                                You entered ${parsedAmt.toLocaleString("en-US", { minimumFractionDigits: 2 })}, but this policy has a maximum coverage limit of ${maxLimit.toLocaleString("en-US", { minimumFractionDigits: 2 })}.
+                                You entered {parsedAmt.toLocaleString("en-US", { minimumFractionDigits: 2 })} ETB, but this policy has a maximum coverage limit of {maxLimit.toLocaleString("en-US", { minimumFractionDigits: 2 })} ETB.
                               </div>
                             </div>
                           </div>
@@ -2159,7 +2159,7 @@ export default function AdminDashboard() {
                             <div className="flex items-center justify-between">
                               <span>Current Available Policy Coverage:</span>
                               <strong className="text-emerald-600">
-                                ${maxLimit.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                {maxLimit.toLocaleString("en-US", { minimumFractionDigits: 2 })} ETB
                               </strong>
                             </div>
                             {parsedAmt > 0 && (
@@ -2168,7 +2168,7 @@ export default function AdminDashboard() {
                                 <strong className={`font-bold ${
                                   (maxLimit - parsedAmt) > 0 ? "text-blue-600" : "text-amber-600"
                                 }`}>
-                                  ${Math.max(0, maxLimit - parsedAmt).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                  {Math.max(0, maxLimit - parsedAmt).toLocaleString("en-US", { minimumFractionDigits: 2 })} ETB
                                 </strong>
                               </div>
                             )}

@@ -423,7 +423,7 @@ export const recentPayment = async (req, res) => {
       data: payments.map((payment) => ({
         id: payment.payNo,
         date: payment.date.toISOString().split("T")[0], // Format date as YYYY-MM-DD
-        amount: `$${payment.amount.toFixed(2)}`, // Format amount as currency
+        amount: `${payment.amount.toFixed(2)} ETB`, // Format amount as currency
         policyNumber: payment.policyId,
         status: payment.status,
         method: payment.method,

@@ -11,7 +11,7 @@ export const generateSettlementPDF = async (claim, user, vehicle, policy) => {
       displayTitle: true,
       info: {
         Title: `Settlement Notice - ${claim.id}`,
-        Author: "VIMS Auto Insurance",
+        Author: "Abay Insurance S.C.",
         Subject: "Official Claim Settlement Notice",
         CreationDate: new Date(),
       },
@@ -37,7 +37,7 @@ export const generateSettlementPDF = async (claim, user, vehicle, policy) => {
       .fillColor(primaryNavy)
       .fontSize(22)
       .font("Helvetica-Bold")
-      .text("VIMS VEHICLE INSURANCE", 45, 45, { align: "left" });
+      .text("ABAY INSURANCE S.C.", 45, 45, { align: "left" });
 
     doc
       .fillColor(lightMuted)
@@ -105,7 +105,7 @@ export const generateSettlementPDF = async (claim, user, vehicle, policy) => {
       .fillColor(emeraldGreen)
       .fontSize(24)
       .font("Helvetica-Bold")
-      .text(`$${payoutAmount} USD`, 60, 180);
+      .text(`${payoutAmount} ETB`, 60, 180);
 
     doc
       .fillColor(lightMuted)
@@ -211,9 +211,9 @@ export const generateSettlementPDF = async (claim, user, vehicle, policy) => {
       .fillColor(darkGray)
       .fontSize(8.5)
       .font("Helvetica")
-      .text(`• Total Annual Policy Coverage Limit: $${policyLimit > 0 ? policyLimit.toLocaleString() : "Full Coverage"}`, 50, 495)
-      .text(`• Approved Settlement Deduction: $${payoutAmount}`, 50, 508)
-      .text(`• Remaining Active Coverage: $${Math.max(0, policyLimit - Number(claim.amount || 0)).toLocaleString()}`, 50, 521);
+      .text(`• Total Annual Policy Coverage Limit: ${policyLimit > 0 ? `${policyLimit.toLocaleString()} ETB` : "Full Coverage"}`, 50, 495)
+      .text(`• Approved Settlement Deduction: ${payoutAmount} ETB`, 50, 508)
+      .text(`• Remaining Active Coverage: ${Math.max(0, policyLimit - Number(claim.amount || 0)).toLocaleString()} ETB`, 50, 521);
 
     // 8. Signatures & Official Stamp
     doc
@@ -228,7 +228,7 @@ export const generateSettlementPDF = async (claim, user, vehicle, policy) => {
       .fontSize(8)
       .font("Helvetica")
       .text("Authorized by Claims Adjudication Department", 45, 565)
-      .text("VIMS Underwriting Syndicate", 45, 577);
+      .text("Abay Insurance S.C. Underwriting", 45, 577);
 
     doc
       .fillColor(primaryNavy)
@@ -240,14 +240,14 @@ export const generateSettlementPDF = async (claim, user, vehicle, policy) => {
       .fillColor(lightMuted)
       .fontSize(7.5)
       .font("Helvetica")
-      .text(`Security Hash: VIMS-${claim.id.replace(/[^a-zA-Z0-9]/g, "")}`, 400, 577, { align: "right" });
+      .text(`Security Hash: ABAY-${claim.id.replace(/[^a-zA-Z0-9]/g, "")}`, 400, 577, { align: "right" });
 
     // 9. Footer
     doc
       .fillColor("#94a3b8")
       .fontSize(7.5)
       .text(
-        "This official settlement notice confirms authorized reimbursement under your vehicle insurance policy. For assistance, contact support@vims.com or call +251 9XX XXX XXX.",
+        "This official settlement notice confirms authorized reimbursement under your Abay Insurance S.C. vehicle policy. For assistance, contact info@abayinsurance.com or call +251 9XX XXX XXX.",
         45,
         740,
         { align: "center", width: 505 }

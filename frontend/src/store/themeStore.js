@@ -1,21 +1,16 @@
 import { create } from "zustand";
 
-const THEME_STORAGE_KEY = "vims_theme";
+const THEME_STORAGE_KEY = "abay_theme";
 
-// Initialize theme from localStorage or default to "light"
+// Always default to bright "light" mode on every fresh page load/refresh
 const getInitialTheme = () => {
-  if (typeof window === "undefined") return "light";
-  try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === "dark" || saved === "light") {
-      return saved;
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.removeItem("vims_theme");
+      localStorage.removeItem(THEME_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
     }
-    // Check system preference if user hasn't explicitly set one
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
-  } catch {
-    // fallback
   }
   return "light";
 };
@@ -35,34 +30,22 @@ const applyThemeToDocument = (theme) => {
   }
 };
 
-// Apply on initial script evaluation
+// Apply immediately on initial script evaluation
 if (typeof window !== "undefined") {
-  const init = getInitialTheme();
-  applyThemeToDocument(init);
+  applyThemeToDocument(getInitialTheme());
 }
 
 export const useThemeStore = create((set, get) => ({
-  theme: getInitialTheme(),
+  theme: "light",
 
   toggleTheme: () => {
-    const current = get().theme;
-    const next = current === "dark" ? "light" : "dark";
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // storage error
-    }
+    const next = get().theme === "dark" ? "light" : "dark";
     applyThemeToDocument(next);
     set({ theme: next });
   },
 
   setTheme: (newTheme) => {
     if (newTheme !== "light" && newTheme !== "dark") return;
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, newTheme);
-    } catch {
-      // storage error
-    }
     applyThemeToDocument(newTheme);
     set({ theme: newTheme });
   },

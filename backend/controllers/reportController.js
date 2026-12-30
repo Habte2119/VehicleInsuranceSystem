@@ -251,7 +251,7 @@ export const downloadReportPDF = async (req, res) => {
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
       "Content-Disposition",
-      `attachment; filename="VIMS-Audit-Report-${snapshot.id}.pdf"`
+      `attachment; filename="Abay-Insurance-Audit-Report-${snapshot.id}.pdf"`
     );
     res.send(pdfBuffer);
   } catch (error) {
@@ -312,7 +312,7 @@ export const downloadCustomerStatementPDF = async (req, res) => {
         id: "CUST-DEFAULT",
         firstName: req.user?.firstName || "Valued",
         lastName: req.user?.lastName || "Customer",
-        email: req.user?.email || "customer@vims-insurance.com",
+        email: req.user?.email || "customer@abayinsurance.com",
         phone: "+1 (800) 555-0199",
       };
     }
@@ -326,10 +326,10 @@ export const downloadCustomerStatementPDF = async (req, res) => {
     });
 
     const filenameMap = {
-      certificate: `VIMS-Proof-of-Insurance-${user.id || "Account"}.pdf`,
-      loss_run: `VIMS-Loss-Run-Statement-${user.id || "Account"}.pdf`,
-      claims: `VIMS-Loss-Run-Statement-${user.id || "Account"}.pdf`,
-      statement: `VIMS-Coverage-Statement-${user.id || "Account"}.pdf`,
+      certificate: `Abay-Proof-of-Insurance-${user.id || "Account"}.pdf`,
+      loss_run: `Abay-Loss-Run-Statement-${user.id || "Account"}.pdf`,
+      claims: `Abay-Loss-Run-Statement-${user.id || "Account"}.pdf`,
+      statement: `Abay-Coverage-Statement-${user.id || "Account"}.pdf`,
     };
     const filename = filenameMap[type] || filenameMap.statement;
 

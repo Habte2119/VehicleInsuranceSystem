@@ -19,7 +19,7 @@ export const generatePolicyPDF = async (policy, user, vehicle, quote) => {
       displayTitle: true,
       info: {
         Title: `Policy Document - ${policy.id}`,
-        Author: "Your Insurance Company",
+        Author: "Abay Insurance S.C.",
         Subject: "Insurance Policy",
         Keywords: "insurance,policy,contract",
         CreationDate: new Date(),
@@ -56,7 +56,7 @@ const generateHeader = (doc) => {
     .fillColor("#1e293b")
     .font("Helvetica-Bold")
     .fontSize(20)
-    .text("INSURANCE COMPANY", 50, 45, { align: "center" })
+    .text("ABAY INSURANCE S.C.", 50, 45, { align: "center" })
     .font("Helvetica")
     .fillColor("#64748b")
     .fontSize(9.5)
@@ -122,8 +122,8 @@ const generatePolicyInfo = (doc, policy, user, vehicle) => {
     .font("Helvetica")
     .fillColor("#334155")
     .fontSize(10)
-    .text(`Base Premium: $${Number(policy.basePrice || 0).toFixed(2)}`, 310, 219)
-    .text(`Total Premium: $${Number(policy.premiumAmount || 0).toFixed(2)}`)
+    .text(`Base Premium: ${Number(policy.basePrice || 0).toFixed(2)} ETB`, 310, 219)
+    .text(`Total Premium: ${Number(policy.premiumAmount || 0).toFixed(2)} ETB`)
     .text(`Billing Cycle: Monthly`);
 
   doc.x = 50;
@@ -160,7 +160,7 @@ const generateCoverageDetails = (doc, policy) => {
   }
 
   if (policy.coverageAmount) {
-    doc.text(`Coverage Limit: $${Number(policy.coverageAmount).toFixed(2)}`, 50);
+    doc.text(`Coverage Limit: ${Number(policy.coverageAmount).toFixed(2)} ETB`, 50);
   }
 
   doc.moveDown(1);

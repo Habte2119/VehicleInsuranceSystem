@@ -13,8 +13,8 @@ export const generateExecutiveReportPDF = async (reportData) => {
       lang: "en-US",
       displayTitle: true,
       info: {
-        Title: `VIMS Executive Report - ${reportData.title || "Analytics Audit"}`,
-        Author: "VIMS Underwriting & Risk Management",
+        Title: `Abay Insurance Executive Report - ${reportData.title || "Analytics Audit"}`,
+        Author: "Abay Insurance S.C. Underwriting & Risk Management",
         Subject: "Insurance Portfolio & Claims Analytics Report",
         CreationDate: new Date(),
       },
@@ -42,7 +42,7 @@ export const generateExecutiveReportPDF = async (reportData) => {
       .fillColor(primaryNavy)
       .fontSize(20)
       .font("Helvetica-Bold")
-      .text("VIMS INSURANCE PLATFORM", 45, 45, { align: "left" });
+      .text("ABAY INSURANCE S.C.", 45, 45, { align: "left" });
 
     doc
       .fillColor(brandBlue)
@@ -92,12 +92,12 @@ export const generateExecutiveReportPDF = async (reportData) => {
     const metrics = [
       {
         label: "Total Premium Collected",
-        value: `$${Number(reportData.metrics?.totalPremiumCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+        value: `${Number(reportData.metrics?.totalPremiumCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB`,
         color: emeraldGreen,
       },
       {
         label: "Claims Payout Incurred",
-        value: `$${Number(reportData.metrics?.totalClaimsPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+        value: `${Number(reportData.metrics?.totalClaimsPayout || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB`,
         color: amberAlert,
       },
       {
@@ -161,9 +161,9 @@ export const generateExecutiveReportPDF = async (reportData) => {
       .text("TOTAL DISBURSED / ESTIMATED", 390, rowY + 7);
 
     const claimsBreakdown = reportData.claimsSummary || [
-      { status: "Approved & Paid", count: reportData.metrics?.approvedClaimsCount || 0, percent: "45%", amount: `$${reportData.metrics?.totalClaimsPayout || 0}` },
-      { status: "Pending / Under Review", count: reportData.metrics?.pendingClaimsCount || 0, percent: "35%", amount: `$${reportData.metrics?.pendingAmount || 0}` },
-      { status: "Rejected / Denied", count: reportData.metrics?.rejectedClaimsCount || 0, percent: "20%", amount: "$0.00" },
+      { status: "Approved & Paid", count: reportData.metrics?.approvedClaimsCount || 0, percent: "45%", amount: `${reportData.metrics?.totalClaimsPayout || 0} ETB` },
+      { status: "Pending / Under Review", count: reportData.metrics?.pendingClaimsCount || 0, percent: "35%", amount: `${reportData.metrics?.pendingAmount || 0} ETB` },
+      { status: "Rejected / Denied", count: reportData.metrics?.rejectedClaimsCount || 0, percent: "20%", amount: "0.00 ETB" },
     ];
 
     let currentY = rowY + 22;
@@ -178,7 +178,7 @@ export const generateExecutiveReportPDF = async (reportData) => {
         .text(row.status, 55, currentY + 5)
         .text(String(row.count), 175, currentY + 5)
         .text(row.percent || "-", 295, currentY + 5)
-        .text(row.amount || "$0.00", 390, currentY + 5);
+        .text(row.amount || "0.00 ETB", 390, currentY + 5);
 
       currentY += 20;
     });
@@ -203,9 +203,9 @@ export const generateExecutiveReportPDF = async (reportData) => {
       .text("ESTIMATED REVENUE", 390, polHeaderY + 7);
 
     const policyTiers = reportData.policyDistribution || [
-      { name: "Comprehensive Shield", count: 12, revenue: "$18,400.00" },
-      { name: "Collision Protection", count: 8, revenue: "$7,600.00" },
-      { name: "Third-Party Liability", count: 5, revenue: "$2,450.00" },
+      { name: "Comprehensive Shield", count: 12, revenue: "18,400.00 ETB" },
+      { name: "Collision Protection", count: 8, revenue: "7,600.00 ETB" },
+      { name: "Third-Party Liability", count: 5, revenue: "2,450.00 ETB" },
     ];
 
     let polY = polHeaderY + 22;
@@ -232,14 +232,14 @@ export const generateExecutiveReportPDF = async (reportData) => {
       .fillColor(textMuted)
       .fontSize(8)
       .font("Helvetica")
-      .text("CONFIDENTIALITY NOTICE: This document contains proprietary audit and operational metrics for VIMS Insurance Inc.", 45, footerY + 12)
-      .text("Official electronic verification record. Certified by VIMS Core Adjudication Subsystem.", 45, footerY + 24);
+      .text("CONFIDENTIALITY NOTICE: This document contains proprietary audit and operational metrics for Abay Insurance S.C.", 45, footerY + 12)
+      .text("Official electronic verification record. Certified by Abay Insurance Core Adjudication Subsystem.", 45, footerY + 24);
 
     doc
       .fillColor(brandBlue)
       .fontSize(9)
       .font("Helvetica-Bold")
-      .text("VIMS Underwriting System — Verified", 45, footerY + 45);
+      .text("Abay Insurance S.C. — Verified", 45, footerY + 45);
 
     doc.end();
   });

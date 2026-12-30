@@ -123,7 +123,7 @@ export const getStats = async (req, res) => {
       },
       monthlyRevenue: {
         title: "Monthly Revenue",
-        value: `$${monthlyRevenue._sum.amount?.toFixed(2) || "0.00"}`,
+        value: `${monthlyRevenue._sum.amount?.toFixed(2) || "0.00"} ETB`,
         change: "+23%",
         trend: "up",
         icon: "DollarSign",

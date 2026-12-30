@@ -6,6 +6,7 @@ const InsurancePlanCard = ({
   title,
   price,
   period,
+  subnote,
   description,
   features,
   buttonText,
@@ -15,13 +16,13 @@ const InsurancePlanCard = ({
     <div
       className={`relative rounded-3xl overflow-hidden transition-all duration-300 flex flex-col justify-between ${
         popular
-          ? "bg-white dark:bg-slate-900 border-2 border-blue-500 dark:border-blue-500 shadow-xl shadow-blue-500/10 scale-105 md:scale-108 z-10"
-          : "bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl dark:hover:shadow-blue-500/5 hover:border-slate-300 dark:hover:border-slate-700"
+          ? "bg-white dark:bg-slate-900 border-2 border-blue-600 dark:border-sky-500 shadow-2xl shadow-blue-600/15 md:scale-105 z-10"
+          : "bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-blue-300 dark:hover:border-slate-700"
       }`}
     >
       {popular && (
-        <div className="bg-blue-600 dark:bg-blue-600 py-1.5 text-center text-white text-xs font-black uppercase tracking-wider shadow-sm">
-          ★ Most Popular Choice
+        <div className="bg-gradient-to-r from-blue-800 via-blue-700 to-blue-600 py-1.5 text-center text-white text-xs font-black uppercase tracking-wider shadow-sm">
+          ★ Most Popular Abay Plan
         </div>
       )}
 
@@ -32,22 +33,27 @@ const InsurancePlanCard = ({
               {title}
             </h3>
             {popular && (
-              <span className="text-[10px] font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700/50 px-2 py-0.5 rounded-full">
                 Recommended
               </span>
             )}
           </div>
 
-          <div className="flex items-baseline mb-3">
-            <span className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
+          <div className="flex items-baseline mb-1">
+            <span className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white whitespace-nowrap">
               {price}
             </span>
             <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 ml-1.5">
               /{period}
             </span>
           </div>
+          {subnote && (
+            <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mb-3">
+              {subnote}
+            </p>
+          )}
 
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+          <p className={`text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed ${subnote ? "" : "mt-2"}`}>
             {description}
           </p>
 
@@ -69,8 +75,8 @@ const InsurancePlanCard = ({
           <button
             className={`w-full py-3 px-4 font-bold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer ${
               popular
-                ? "bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-lg shadow-blue-600/25"
-                : "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700"
+                ? "bg-gradient-to-r from-blue-800 to-blue-600 hover:from-blue-900 hover:to-blue-700 text-white shadow-lg shadow-blue-700/25"
+                : "bg-slate-100 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 hover:border-blue-300"
             }`}
           >
             <span>{buttonText || "Get Started"}</span>

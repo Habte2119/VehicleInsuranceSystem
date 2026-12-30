@@ -13,7 +13,7 @@ import {
   LogOut,
   User,
   Calendar,
-  DollarSign,
+  Banknote,
   MapPin,
   Phone,
   Mail,
@@ -35,9 +35,10 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { toast } from "sonner";
-import api from "../lib/axios";
+import api, { resolveAssetUrl } from "../lib/axios";
 import useAuthStore from "../store/authStore";
 import ThemeToggle from "../components/ThemeToggle";
+import AbayLogo from "../components/AbayLogo";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -357,7 +358,7 @@ export default function Dashboard() {
     }
     const val = parseFloat(vehicleForm.marketValue);
     if (isNaN(val) || val <= 0) {
-      toast.error("Estimated market value ($ USD) greater than 0 is required.");
+      toast.error("Estimated market value (ETB) greater than 0 is required.");
       return;
     }
     const odo = parseInt(vehicleForm.odometerReading, 10);
@@ -620,7 +621,7 @@ export default function Dashboard() {
         statement: "Coverage_Statement",
       };
       const label = filenameMap[statementType] || "Coverage_Statement";
-      a.download = `VIMS_${label}_${user?.firstName ? `${user.firstName}_` : ""}${user?.id ? String(user.id).slice(0, 8) : "Account"}.pdf`;
+      a.download = `Abay_${label}_${user?.firstName ? `${user.firstName}_` : ""}${user?.id ? String(user.id).slice(0, 8) : "Account"}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -666,11 +667,9 @@ export default function Dashboard() {
       {/* Mobile Top Header (Small Screens Only) */}
       <div className="md:hidden sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center font-black text-sm text-white shadow-md shadow-blue-500/20">
-            V
-          </div>
+          <AbayLogo size="sm" showText={false} />
           <div>
-            <div className="font-bold text-sm text-slate-900 dark:text-white leading-tight">VIMS</div>
+            <div className="font-bold text-sm text-slate-900 dark:text-white leading-tight">Abay Insurance</div>
             <div className="text-[10px] text-blue-600 dark:text-blue-400 capitalize font-medium">{activeTab}</div>
           </div>
         </div>
@@ -726,11 +725,9 @@ export default function Dashboard() {
           {/* Brand Header */}
           <div className="p-6 border-b border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-xl text-white shadow-md shadow-blue-500/20">
-                V
-              </div>
+              <AbayLogo size="lg" showText={false} />
               <div>
-                <div className="font-bold text-lg text-slate-900 tracking-wide">VIMS</div>
+                <div className="font-bold text-base text-slate-900 tracking-tight">Abay Insurance</div>
                 <div className="text-xs text-blue-600 font-semibold">Customer Portal</div>
               </div>
             </div>
@@ -1109,9 +1106,11 @@ export default function Dashboard() {
               </Link>
             </div>
           )}
+
           {/* ========================================================= */}
           {/* TAB 1: OVERVIEW */}
           {/* ========================================================= */}
+          
           {activeTab === "overview" && (
             <div className="space-y-8">
               {/* Welcome Banner */}
@@ -1271,7 +1270,7 @@ export default function Dashboard() {
                                 : `Type: ${policy.type || "Auto Coverage"}`}
                             </div>
                             <div className="text-xs text-emerald-600 font-semibold mt-1">
-                              Premium: ${policy.premiumAmount || 0} / term
+                              Premium: {policy.premiumAmount || 0} ETB / term
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
@@ -1363,7 +1362,7 @@ export default function Dashboard() {
                 <div>
                   <h2 className="text-xl font-bold text-slate-900">Your Registered Vehicles</h2>
                   <p className="text-sm text-slate-500">
-                    Add and manage the vehicles covered under your VIMS insurance plans.
+                    Add and manage the vehicles covered under your Abay Insurance plans.
                   </p>
                 </div>
                 <button
@@ -1432,7 +1431,7 @@ export default function Dashboard() {
                           <div className="flex justify-between text-slate-500">
                             <span>Market Value:</span>
                             <span className="text-slate-900 font-bold">
-                              ${v.marketValue.toLocaleString()}
+                              {v.marketValue.toLocaleString()} ETB
                             </span>
                           </div>
                         )}
@@ -1498,7 +1497,7 @@ export default function Dashboard() {
                                         <span className="truncate font-semibold">{pol.name}</span>
                                       </div>
                                       <span className="text-[10px] uppercase font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded shrink-0">
-                                        ${Number(pol.coverageAmount || 0).toLocaleString()} limit
+                                        {Number(pol.coverageAmount || 0).toLocaleString()} ETB limit
                                       </span>
                                     </div>
                                   ))}
@@ -1647,7 +1646,7 @@ export default function Dashboard() {
                           <span className={`font-bold text-sm mt-1 block ${
                             (p.coverageAmount || 0) > 0 ? "text-emerald-600" : "text-amber-600"
                           }`}>
-                            ${Number(p.coverageAmount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                            {Number(p.coverageAmount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })} ETB
                           </span>
                           <span className="text-[10px] text-slate-400">
                             {(p.coverageAmount || 0) > 0 ? "Remaining limit" : "Coverage exhausted"}
@@ -1656,7 +1655,7 @@ export default function Dashboard() {
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                           <span className="text-slate-500 block">Premium Rate:</span>
                           <span className="font-semibold text-slate-900 text-sm mt-1 block">
-                            ${p.premiumAmount || 0} / yr
+                            {p.premiumAmount || 0} ETB / yr
                           </span>
                         </div>
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
@@ -1750,7 +1749,7 @@ export default function Dashboard() {
                         <div className="flex flex-wrap items-center gap-2">
                           {(claim.status === "approved" || claim.status === "paid") && (
                             <span className="text-xs bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60 px-3 py-1 rounded-full font-bold shadow-sm">
-                              Approved Settlement: {claim.amount?.startsWith("$") ? claim.amount : `$${claim.amount || "0.00"}`}
+                              Approved Settlement: {claim.amount?.endsWith("ETB") ? claim.amount : `${String(claim.amount || "0.00").replace(/^\$\s*|^ETB\s*/i, "")} ETB`}
                             </span>
                           )}
                           <span
@@ -1828,7 +1827,7 @@ export default function Dashboard() {
                             <div className="text-left sm:text-right bg-white dark:bg-slate-950/80 px-4 py-2 rounded-xl border border-emerald-200 dark:border-emerald-500/30 shadow-sm w-full sm:w-auto">
                               <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Authorized Settlement</span>
                               <span className="text-2xl font-black text-emerald-700 dark:text-emerald-400 font-mono">
-                                {claim.amount?.startsWith("$") ? claim.amount : `$${claim.amount || "0.00"}`}
+                                {claim.amount?.endsWith("ETB") ? claim.amount : `${String(claim.amount || "0.00").replace(/^\$\s*|^ETB\s*/i, "")} ETB`}
                               </span>
                             </div>
                             <button
@@ -1852,12 +1851,12 @@ export default function Dashboard() {
                         {claim.coverageAmount > 0 && (
                           <div className="flex items-center gap-1.5">
                             <Shield className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-                            <span>Policy Limit: ${Number(claim.coverageAmount).toLocaleString()}</span>
+                            <span>Policy Limit: {Number(claim.coverageAmount).toLocaleString()} ETB</span>
                           </div>
                         )}
                         {claim.status === "pending" || claim.status === "under_review" || claim.status === "processing" ? (
                           <div className="flex items-center gap-1.5">
-                            <DollarSign className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+                            <Banknote className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                             <span>
                               {claim.rawAmount > 0
                                 ? `Estimated Damage: ${claim.amount}`
@@ -1886,7 +1885,7 @@ export default function Dashboard() {
                             </div>
                             <div className="flex flex-wrap gap-2.5 pt-1">
                               {docs.map((docUrl, idx) => {
-                                const fullUrl = docUrl.startsWith("http") ? docUrl : `${docUrl.startsWith("/") ? "" : "/"}${docUrl}`;
+                                const fullUrl = resolveAssetUrl(docUrl);
                                 const isImage = /\.(jpg|jpeg|png|webp|gif)$/i.test(docUrl);
 
                                 return (
@@ -2374,7 +2373,7 @@ export default function Dashboard() {
                   Active Protection
                 </span>
                 <div className="text-lg font-bold text-emerald-600 mt-1 font-mono">
-                  ${policies.reduce((sum, p) => sum + Number(p.coverageAmount || 0), 0).toLocaleString()}
+                  {policies.reduce((sum, p) => sum + Number(p.coverageAmount || 0), 0).toLocaleString()} ETB
                 </div>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
@@ -2532,10 +2531,10 @@ export default function Dashboard() {
                             <div className="text-[10px] text-slate-400 font-mono">{p.id}</div>
                           </td>
                           <td className="py-3.5 px-4 font-mono font-semibold text-emerald-600">
-                            ${Number(p.coverageAmount || 0).toLocaleString()}
+                            {Number(p.coverageAmount || 0).toLocaleString()} ETB
                           </td>
                           <td className="py-3.5 px-4 text-slate-700 font-mono">
-                            ${Number(p.premiumAmount || 0).toLocaleString()}/yr
+                            {Number(p.premiumAmount || 0).toLocaleString()} ETB/yr
                           </td>
                           <td className="py-3.5 px-4">
                             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -2697,7 +2696,7 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-slate-700 block mb-1">
-                    Market Value ($ USD) <span className="text-red-500">*</span>
+                    Market Value (ETB) <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="number"
@@ -2921,7 +2920,7 @@ export default function Dashboard() {
                               <div className="text-slate-500">
                                 Policy #{activePolicy.id} • Coverage Amount:{" "}
                                 <span className="text-slate-900 font-medium">
-                                  ${Number(activePolicy.coverageAmount || 0).toLocaleString()}
+                                  {Number(activePolicy.coverageAmount || 0).toLocaleString()} ETB
                                 </span>{" "}
                                 • Status:{" "}
                                 <span className="text-emerald-700 font-medium">
@@ -2943,7 +2942,7 @@ export default function Dashboard() {
                               >
                                 {vehPolicies.map((p) => (
                                   <option key={p.id} value={p.id}>
-                                    {p.name} (#{p.id}) - Remaining: ${Number(p.coverageAmount || 0).toLocaleString()} ({p.status})
+                                    {p.name} (#{p.id}) - Remaining: {Number(p.coverageAmount || 0).toLocaleString()} ETB ({p.status})
                                   </option>
                                 ))}
                               </select>
@@ -3079,7 +3078,7 @@ export default function Dashboard() {
                   </div>
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Estimated Repair Cost ($ USD) (Optional)
+                      Estimated Repair Cost (ETB) (Optional)
                     </label>
                     <input
                       type="number"
@@ -3158,7 +3157,7 @@ export default function Dashboard() {
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {claimForm.supportingDocuments.map((docUrl, idx) => {
-                          const fullUrl = docUrl.startsWith("http") ? docUrl : `${docUrl.startsWith("/") ? "" : "/"}${docUrl}`;
+                          const fullUrl = resolveAssetUrl(docUrl);
                           const isImage = /\.(jpg|jpeg|png|webp|gif)$/i.test(docUrl);
 
                           return (
@@ -3399,7 +3398,7 @@ export default function Dashboard() {
                 </div>
                 {viewingClaim.coverageAmount > 0 && (
                   <div className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
-                    Liability Limit: ${Number(viewingClaim.coverageAmount).toLocaleString()}
+                    Liability Limit: {Number(viewingClaim.coverageAmount).toLocaleString()} ETB
                   </div>
                 )}
               </div>
@@ -3467,7 +3466,7 @@ export default function Dashboard() {
                   </div>
                   <div className="flex flex-wrap gap-2.5 pt-1">
                     {docs.map((docUrl, idx) => {
-                      const fullUrl = docUrl.startsWith("http") ? docUrl : `${docUrl.startsWith("/") ? "" : "/"}${docUrl}`;
+                      const fullUrl = resolveAssetUrl(docUrl);
                       const isImage = /\.(jpg|jpeg|png|webp|gif)$/i.test(docUrl);
 
                       return (
@@ -3568,7 +3567,7 @@ export default function Dashboard() {
               <LogOut className="w-7 h-7" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900">Sign Out of VIMS?</h3>
+              <h3 className="text-lg font-bold text-slate-900">Sign Out of Abay Insurance?</h3>
               <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
                 Are you sure you want to end your session? You can sign right back in anytime using your saved account credentials.
               </p>

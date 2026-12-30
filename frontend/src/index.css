@@ -30,11 +30,11 @@
 
 html.dark {
   color: #f8fafc;
-  background: #020617;
-  --color-navy: #0f172a;
+  background: #162032;
+  --color-navy: #1e2a3f;
   --color-muted: #94a3b8;
-  --color-border: #1e293b;
-  --color-surface: #0f172a;
+  --color-border: #32435f;
+  --color-surface: #1e2a3f;
 }
 
 * {
@@ -59,37 +59,56 @@ body {
 }
 
 html.dark body {
-  background-color: #020617;
+  background-color: #162032;
   color: #f8fafc;
 }
 
 /* ======================================================== */
-/* VIMS THEME ENGINE: DYNAMIC DARK / LIGHT ADAPTATIONS      */
+/* ABAY INSURANCE THEME ENGINE: SOFT DARK / LIGHT ADAPTATION*/
 /* ======================================================== */
+html.dark .bg-slate-950 {
+  background-color: #162032 !important;
+}
+
+html.dark .bg-slate-950\/70 {
+  background-color: rgba(27, 39, 60, 0.9) !important;
+}
+
+html.dark .bg-slate-900 {
+  background-color: #1e2a3f !important;
+}
+
+html.dark .bg-slate-900\/95,
+html.dark .bg-slate-900\/90 {
+  background-color: rgba(30, 42, 63, 0.95) !important;
+}
+
 html.dark .bg-slate-50 {
-  background-color: #0b1120 !important;
+  background-color: #1a2437 !important;
 }
 
 html.dark .bg-white {
-  background-color: #0f172a !important;
+  background-color: #212e45 !important;
 }
 
 html.dark .bg-white\/95,
 html.dark .bg-white\/90,
 html.dark .bg-white\/98 {
-  background-color: rgba(15, 23, 42, 0.95) !important;
+  background-color: rgba(33, 46, 69, 0.95) !important;
 }
 
 html.dark .border-slate-200,
 html.dark .border-slate-200\/80,
 html.dark .border-slate-200\/90,
 html.dark .border-slate-100,
-html.dark .border-gray-100 {
-  border-color: #1e293b !important;
+html.dark .border-gray-100,
+html.dark .border-slate-800,
+html.dark .border-slate-800\/80 {
+  border-color: #32435f !important;
 }
 
 html.dark .border-slate-300 {
-  border-color: #334155 !important;
+  border-color: #445878 !important;
 }
 
 html.dark .text-slate-900 {
@@ -101,15 +120,15 @@ html.dark .text-slate-800 {
 }
 
 html.dark .text-slate-700 {
-  color: #cbd5e1 !important;
+  color: #e2e8f0 !important;
 }
 
 html.dark .text-slate-600 {
-  color: #94a3b8 !important;
+  color: #cbd5e1 !important;
 }
 
 html.dark .text-slate-500 {
-  color: #64748b !important;
+  color: #94a3b8 !important;
 }
 
 /* Ensure high contrast for landing & legacy classes in Dark mode */
@@ -118,11 +137,11 @@ html.dark .text-insurance-blue {
 }
 
 html.dark .bg-gray-50 {
-  background-color: #0b1120 !important;
+  background-color: #1a2437 !important;
 }
 
 html.dark .bg-gray-100 {
-  background-color: #1e293b !important;
+  background-color: #28364f !important;
 }
 
 html.dark .text-gray-900 {
@@ -134,11 +153,11 @@ html.dark .text-gray-800 {
 }
 
 html.dark .text-gray-700 {
-  color: #cbd5e1 !important;
+  color: #e2e8f0 !important;
 }
 
 html.dark .text-gray-600 {
-  color: #94a3b8 !important;
+  color: #cbd5e1 !important;
 }
 
 html.dark .text-gray-500 {
@@ -153,28 +172,28 @@ html.dark .text-\[\#1A365D\] {
 
 html.dark [class*="border-[#1A365D]"],
 html.dark .border-\[\#1A365D\] {
-  border-color: #334155 !important;
+  border-color: #445878 !important;
 }
 
 html.dark [class*="bg-[#1A365D]"],
 html.dark .bg-\[\#1A365D\] {
-  background-color: #1e293b !important;
+  background-color: #28364f !important;
 }
 
 /* Dashboard Banner bulletproof dark mode styles */
 html.dark .welcome-banner {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 27, 75, 0.7) 60%, rgba(15, 23, 42, 0.95) 100%) !important;
-  border-color: rgba(99, 102, 241, 0.35) !important;
+  background: linear-gradient(135deg, rgba(30, 42, 63, 0.95) 0%, rgba(36, 56, 94, 0.85) 60%, rgba(30, 42, 63, 0.95) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
 }
 
 html.dark .bg-slate-100,
 html.dark [class*="bg-slate-100"] {
-  background-color: #1e293b !important;
+  background-color: #28364f !important;
 }
 
 html.dark .hover\:bg-slate-50:hover,
 html.dark [class*="hover:bg-slate-50"]:hover {
-  background-color: #1e293b !important;
+  background-color: #28364f !important;
 }
 
 html.dark .hover\:bg-slate-100:hover,

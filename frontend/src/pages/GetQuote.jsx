@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   ArrowRight,
   ArrowLeft,
-  DollarSign,
+  Banknote,
   CreditCard,
   Lock,
   Download,
@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import api from "../lib/axios";
 import useAuthStore from "../store/authStore";
 import ThemeToggle from "../components/ThemeToggle";
+import AbayLogo from "../components/AbayLogo";
 
 export default function GetQuote() {
   const navigate = useNavigate();
@@ -380,7 +381,7 @@ export default function GetQuote() {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `VIMS_Policy_${purchaseResult.newPolicyId}.pdf`;
+      a.download = `Abay_Policy_${purchaseResult.newPolicyId}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -428,11 +429,8 @@ export default function GetQuote() {
       {/* Top Navbar */}
       <header className="border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-50 transition-colors shadow-2xs">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-blue-500/20">
-              V
-            </div>
-            <span className="font-bold text-xl text-slate-900 dark:text-white tracking-wide">VIMS</span>
+          <Link to="/" className="flex items-center">
+            <AbayLogo size="md" subtitle="Vehicle Insurance S.C." />
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -837,7 +835,7 @@ export default function GetQuote() {
                     </div>
                     <div>
                       <label className="text-xs font-semibold text-slate-700 block mb-1">
-                        Estimated Market Value ($) <span className="text-slate-400 font-normal">(Optional - can skip)</span>
+                        Estimated Market Value (ETB) <span className="text-slate-400 font-normal">(Optional - can skip)</span>
                       </label>
                       <input
                         type="number"
@@ -921,7 +919,7 @@ export default function GetQuote() {
                   id: "Basic",
                   name: "Basic Liability",
                   tag: "Budget Tier",
-                  priceRange: `$${getTierEstimate("Basic").min} – $${getTierEstimate("Basic").max} / mo`,
+                  priceRange: `${getTierEstimate("Basic").min} – ${getTierEstimate("Basic").max} ETB / mo`,
                   multiplierText: "0.75x Baseline (-25%)",
                   desc: "Essential state-minimum coverage for bodily injury and third-party property damage.",
                 },
@@ -929,7 +927,7 @@ export default function GetQuote() {
                   id: "Standard",
                   name: "Standard Protection",
                   tag: "Most Popular",
-                  priceRange: `$${getTierEstimate("Standard").min} – $${getTierEstimate("Standard").max} / mo`,
+                  priceRange: `${getTierEstimate("Standard").min} – ${getTierEstimate("Standard").max} ETB / mo`,
                   multiplierText: "1.00x Baseline",
                   popular: true,
                   desc: "Comprehensive liability plus collision coverage and 24/7 roadside emergency aid.",
@@ -938,7 +936,7 @@ export default function GetQuote() {
                   id: "Comprehensive",
                   name: "Full Comprehensive",
                   tag: "Max Coverage",
-                  priceRange: `$${getTierEstimate("Comprehensive").min} – $${getTierEstimate("Comprehensive").max} / mo`,
+                  priceRange: `${getTierEstimate("Comprehensive").min} – ${getTierEstimate("Comprehensive").max} ETB / mo`,
                   multiplierText: "1.50x Baseline (+50%)",
                   desc: "Max protection including theft, weather, vandalism, zero-deductible glass & rental car.",
                 },
@@ -985,7 +983,7 @@ export default function GetQuote() {
                 <Info className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
                 <div className="text-xs text-slate-700 dark:text-slate-300">
                   Selected: <strong className="text-slate-900 dark:text-white">{formData.coverageLevel} Plan</strong> with{" "}
-                  <strong className="text-slate-900 dark:text-white">${formData.deductibleAmount} Deductible</strong>
+                  <strong className="text-slate-900 dark:text-white">{formData.deductibleAmount} ETB Deductible</strong>
                 </div>
               </div>
               <div className="text-right shrink-0">
@@ -1008,9 +1006,9 @@ export default function GetQuote() {
               </div>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { amount: 250, label: "$250", sub: "Higher monthly premium (+35%)" },
-                  { amount: 500, label: "$500", sub: "Standard monthly premium" },
-                  { amount: 1000, label: "$1,000", sub: "Lowest monthly premium (-15%)" },
+                  { amount: 250, label: "250 ETB", sub: "Higher monthly premium (+35%)" },
+                  { amount: 500, label: "500 ETB", sub: "Standard monthly premium" },
+                  { amount: 1000, label: "1,000 ETB", sub: "Lowest monthly premium (-15%)" },
                 ].map((d) => (
                   <button
                     type="button"
@@ -1043,32 +1041,32 @@ export default function GetQuote() {
                 {[
                   {
                     key: "liabilityCoverage",
-                    label: "Liability Protection ($100k/$300k)",
+                    label: "Liability Protection (100k/300k ETB)",
                     fee: "Included",
                     included: true,
                   },
                   {
                     key: "collisionCoverage",
                     label: "Collision & Vehicle Repair Damage",
-                    fee: formData.coverageLevel === "Basic" ? "+$18/mo" : "Included",
+                    fee: formData.coverageLevel === "Basic" ? "+18 ETB/mo" : "Included",
                     included: formData.coverageLevel !== "Basic",
                   },
                   {
                     key: "comprehensiveCoverage",
                     label: "Theft, Fire & Weather Protection",
-                    fee: formData.coverageLevel === "Comprehensive" ? "Included" : "+$24/mo",
+                    fee: formData.coverageLevel === "Comprehensive" ? "Included" : "+24 ETB/mo",
                     included: formData.coverageLevel === "Comprehensive",
                   },
                   {
                     key: "roadsideAssistance",
                     label: "24/7 Roadside Assistance & Towing",
-                    fee: formData.coverageLevel === "Basic" ? "+$8/mo" : "Included",
+                    fee: formData.coverageLevel === "Basic" ? "+8 ETB/mo" : "Included",
                     included: formData.coverageLevel !== "Basic",
                   },
                   {
                     key: "rentalReimbursement",
                     label: "Rental Car Reimbursement Allowance",
-                    fee: "+$7/mo",
+                    fee: "+7 ETB/mo",
                     included: false,
                   },
                 ].map((feat) => (
@@ -1151,12 +1149,12 @@ export default function GetQuote() {
               </div>
               <div className="text-right">
                 <div className="text-4xl font-extrabold text-slate-900 dark:text-white">
-                  ${calculatedQuote.monthlyPremium}
+                  {calculatedQuote.monthlyPremium} ETB
                   <span className="text-sm font-normal text-slate-500 dark:text-slate-400"> / month</span>
                 </div>
                 <div className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
                   {calculatedQuote.estimatedSavings > 0
-                    ? `Estimated $${calculatedQuote.estimatedSavings} annual savings applied`
+                    ? `Estimated ${calculatedQuote.estimatedSavings} ETB annual savings applied`
                     : "Standard transparent annual rate"}
                 </div>
               </div>
@@ -1167,7 +1165,7 @@ export default function GetQuote() {
               <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
                 <span className="text-xs text-slate-500 dark:text-slate-400 block">Deductible</span>
                 <span className="text-lg font-bold text-slate-900 dark:text-white mt-1 block">
-                  ${formData.deductibleAmount}
+                  {formData.deductibleAmount} ETB
                 </span>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">Per approved incident claim</span>
               </div>
@@ -1183,7 +1181,7 @@ export default function GetQuote() {
               <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
                 <span className="text-xs text-slate-500 dark:text-slate-400 block">Annual Commitment</span>
                 <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1 block">
-                  ${(calculatedQuote.monthlyPremium * 12).toFixed(2)} / yr
+                  {(calculatedQuote.monthlyPremium * 12).toFixed(2)} ETB / yr
                 </span>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">Lock in your rate for 12 months</span>
               </div>
@@ -1263,7 +1261,7 @@ export default function GetQuote() {
                 </div>
               </div>
               <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
-                ${calculatedQuote.monthlyPremium}
+                {calculatedQuote.monthlyPremium} ETB
               </div>
             </div>
 
@@ -1438,7 +1436,7 @@ export default function GetQuote() {
                 ) : (
                   <>
                     <Lock className="w-4 h-4" />
-                    <span>Confirm & Activate Policy (${calculatedQuote.monthlyPremium})</span>
+                    <span>Confirm & Activate Policy ({calculatedQuote.monthlyPremium} ETB)</span>
                   </>
                 )}
               </button>
@@ -1483,7 +1481,7 @@ export default function GetQuote() {
               </div>
               <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Amount Paid:</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">${calculatedQuote?.monthlyPremium}</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold">{calculatedQuote?.monthlyPremium} ETB</span>
               </div>
               <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Status:</span>
@@ -1516,7 +1514,7 @@ export default function GetQuote() {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900">
-        © {new Date().getFullYear()} VIMS Insurance System. All rights reserved.
+        © {new Date().getFullYear()} Abay Insurance S.C. All rights reserved.
       </footer>
     </div>
   );

@@ -237,7 +237,7 @@ export const getUserClaims = async (req, res) => {
         claimType: claim.type,
         date: claim.date.toISOString().split("T")[0],
         rawAmount: claim.amount,
-        amount: `$${Number(claim.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+        amount: `${Number(claim.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB`,
         payoutAmount: Number(claim.amount || details.payoutDeducted || 0),
         status: claim.status.toLowerCase(),
         description: claim.reason,
@@ -482,7 +482,7 @@ export const updateClaimStatus = async (req, res) => {
     if (isNewApproval && availablePool > 0 && newPayout > availablePool) {
       return res.status(400).json({
         success: false,
-        message: `Settlement payout of ${newPayout.toLocaleString()} exceeds the available policy coverage limit of ${availablePool.toLocaleString()}.`,
+        message: `Settlement payout of ${newPayout.toLocaleString()} ETB exceeds the available policy coverage limit of ${availablePool.toLocaleString()} ETB.`,
         availableCoverage: availablePool,
         attemptedAmount: newPayout,
       });
@@ -543,7 +543,7 @@ export const updateClaimStatus = async (req, res) => {
         await createNotificationHelper({
           customerId: existingClaim.customerId,
           title: `Claim ${normalizedStatus === "approved" ? "Approved" : normalizedStatus === "rejected" || normalizedStatus === "denied" ? "Rejected" : "Updated"}`,
-          message: `Your claim (${existingClaim.id}) was reviewed. Status: ${normalizedStatus.toUpperCase()}. Settlement amount: $${finalAmount.toLocaleString()}${denialReason ? ` (Reason: ${denialReason})` : ""}`,
+          message: `Your claim (${existingClaim.id}) was reviewed. Status: ${normalizedStatus.toUpperCase()}. Settlement amount: ${finalAmount.toLocaleString()} ETB${denialReason ? ` (Reason: ${denialReason})` : ""}`,
           type: "claim",
         });
       }

@@ -43,7 +43,7 @@ export const getRecentActivity = async (req, res) => {
       ...payments.map((payment) => ({
         id: payment.payNo,
         type: "payment",
-        message: `Payment of $${payment.amount.toFixed(2)} made`,
+        message: `Payment of ${payment.amount.toFixed(2)} ETB made`,
         date: payment.date.toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",

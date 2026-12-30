@@ -1,88 +1,10 @@
 
-// import { useEffect, useState } from "react";
-// import { useNavigate, useSearchParams } from "react-router-dom";
-// import api from "../lib/axios";
-// import useAuthStore from "../store/authStore";
-
-// const VerifyEmail = () => {
-//   const [searchParams] = useSearchParams();
-//   const navigate = useNavigate();
-//   const checkAuth = useAuthStore((state) => state.checkAuth);
-
-//   const [status, setStatus] = useState("verifying");
-//   const [message, setMessage] = useState("Verifying your email...");
-
-//   useEffect(() => {
-//     const verify = async () => {
-//       const token = searchParams.get("token");
-
-//       if (!token) {
-//         setStatus("error");
-//         setMessage("Verification token is missing.");
-//         return;
-//       }
-
-//       try {
-//         const response = await api.get("/auth/verifyemail", {
-//           params: { token },
-//         });
-
-//         await checkAuth();
-
-//         setStatus("success");
-//         setMessage(response.data.message);
-//       } catch (error) {
-//         setStatus("error");
-//         setMessage(
-//           error.response?.data?.message || "Email verification failed."
-//         );
-//       }
-//     };
-
-//     verify();
-//   }, [searchParams, checkAuth]);
-
-//   return (
-//     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-//       <div className="w-full max-w-md rounded-xl bg-white p-8 text-center shadow-lg">
-//         <h1 className="mb-4 text-2xl font-bold">
-//           Email Verification
-//         </h1>
-
-//         <p className="mb-6 text-gray-600">{message}</p>
-
-//         {status === "verifying" && <p>Please wait...</p>}
-
-//         {status === "success" && (
-//           <button
-//             onClick={() => navigate("/login")}
-//             className="rounded-lg bg-blue-600 px-6 py-3 text-white"
-//           >
-//             Continue to Login
-//           </button>
-//         )}
-
-//         {status === "error" && (
-//           <button
-//             onClick={() => navigate("/")}
-//             className="rounded-lg bg-gray-700 px-6 py-3 text-white"
-//           >
-//             Back to Home
-//           </button>
-//         )}
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default VerifyEmail;
-
-
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import api from "../lib/axios";
 import ThemeToggle from "../components/ThemeToggle";
+import AbayLogo from "../components/AbayLogo";
 
 export default function VerifyEmail() {
   const location = useLocation();
@@ -192,8 +114,7 @@ export default function VerifyEmail() {
     <main className="auth-page">
       <section className="auth-brand-panel">
         <Link to="/" className="auth-logo">
-          <span className="auth-logo-icon">V</span>
-          VIMS
+          <AbayLogo size="md" subtitle="Share Company • Ethiopia" />
         </Link>
 
         <div className="auth-brand-content">
@@ -237,8 +158,7 @@ export default function VerifyEmail() {
         <div className="auth-form-wrap">
           <div className="flex items-center justify-between mb-4">
             <Link to="/" className="auth-mobile-logo" style={{ marginBottom: 0 }}>
-              <span className="auth-logo-icon">V</span>
-              VIMS
+              <AbayLogo size="sm" />
             </Link>
             <div className="ml-auto">
               <ThemeToggle size="sm" />
